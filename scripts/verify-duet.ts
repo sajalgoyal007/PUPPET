@@ -1,8 +1,12 @@
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { capture, COUNT, MS, keys, maxBytes, midi, parsePiece, phrase, sample, serialize, starter, type Track, type Tracks } from '../lib/show/duet';
 import { printSVG } from '../lib/show/print';
 import { REST_POSE } from '../lib/show/puppet-pose';
 
+const solo = parsePiece(readFileSync('public/raja-solo.json', 'utf8'));
+assert.equal(solo.tracks[1], null);
+assert.deepEqual(solo.tracks[0], parsePiece(serialize(starter)).tracks[0]);
 const source = serialize(starter);
 assert(Buffer.byteLength(source) < maxBytes);
 assert.equal(serialize(parsePiece(source)), source);
