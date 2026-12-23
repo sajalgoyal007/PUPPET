@@ -23,7 +23,7 @@ const PHASES = [0, 1.7] as const;
 export type StagePointer = { x: number; y: number } | null;
 
 type Options = {
-  /** 0 = still, 1 = normal idle sway, >1 = livelier (e.g. while the Guru speaks). */
+  /** 0 = still, 1 = normal idle sway, >1 = livelier. */
   energy: number;
   /** Mouse fallback: each half of the stage drives one puppet. Hands win when present. */
   pointer: StagePointer;
@@ -214,9 +214,11 @@ export function usePuppetPoses({ energy, pointer, bus }: Options): PuppetFrame {
       const targets = ([0, 1] as const).map((slot) => {
         const control = showBus.controls[slot];
         let target: PuppetPose;
-        if (control) {
+        if (p && showBus.directing === slot) {
+          target = pointerPose(t, HOMES[slot], p.x, p.y, PHASES[slot]);
+        } else if (control) {
           target = handPose(t, slot, control);
-        } else if (p && (slot === 0 ? p.x < 0.5 : p.x >= 0.5)) {
+        } else if (p && showBus.directing === undefined && (slot === 0 ? p.x < 0.5 : p.x >= 0.5)) {
           const px = slot === 0 ? p.x * 2 : (p.x - 0.5) * 2;
           target = pointerPose(t, HOMES[slot], px, p.y, PHASES[slot]);
         } else {
@@ -240,7 +242,7 @@ export function usePuppetPoses({ energy, pointer, bus }: Options): PuppetFrame {
       current = current
         ? [approach(current[0], targets[0], 0.25), approach(current[1], targets[1], 0.25)]
         : targets;
-      setFrame({ poses: current, jewel: null });
+      setFrame({ poses: showBus.mix?.(current, now) ?? current, jewel: null });
       raf = requestAnimationFrame(tick);
     };
 

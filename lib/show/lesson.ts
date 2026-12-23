@@ -2,8 +2,7 @@ import type { GestureEvent } from '@/lib/hands/gestures';
 import type { PuppetControl } from '@/lib/hands/mapping';
 import type { StringPart } from '@/lib/hands/strings';
 
-// The Guru's kathputli school: one step per string, checked live from the hand
-// tracker, then a small performance before the story begins.
+// Each step checks motion from the local hand tracker.
 
 export type Controls = [PuppetControl | null, PuppetControl | null];
 
@@ -33,10 +32,6 @@ export type LessonStep = {
   focus: StringPart[];
   /** What the lesson card tells the student to do. */
   instruction: string;
-  /** What the Guru should teach (sent as a [LESSON] note; the Guru words it). */
-  teach: string;
-  /** A single extra tip if the student is stuck. */
-  hint: string;
   detector: () => StepDetector;
 };
 
@@ -160,8 +155,6 @@ export const LESSON_STEPS: LessonStep[] = [
     finger: 'Both hands',
     focus: [],
     instruction: 'Hold both hands up in front of the camera, palms facing it.',
-    teach: '', // the greeting already asks for this
-    hint: 'The student cannot get their hands seen. Tell them to hold both hands up at chest height, an arm’s length from the camera, palms facing it.',
     detector: presence,
   },
   {
@@ -170,8 +163,6 @@ export const LESSON_STEPS: LessonStep[] = [
     finger: 'Palm',
     focus: [],
     instruction: 'Your palm is the takla. Move your hands left and right, then up and down.',
-    teach: 'Teach the takla: their palm is the wooden control bar. Moving the palm walks the puppet across the stage, raising it lifts the puppet. Ask them to move their hands left and right, then up and down.',
-    hint: 'Encourage bigger moves: sweep the hands across the camera and up and down.',
     detector: takla,
   },
   {
@@ -180,8 +171,6 @@ export const LESSON_STEPS: LessonStep[] = [
     finger: 'Thumb',
     focus: ['head'],
     instruction: 'Tuck your thumb into your palm (the head nods), then stretch it out (the head rises). Twice.',
-    teach: 'Teach the thumb: it works the gold head string. Tuck the thumb in and the puppet nods its head, stretch it out and the head rises. Ask them to make the puppet nod twice.',
-    hint: 'Tip: fold the thumb right across the palm, then open it wide like a hitchhiker.',
     detector: () => cycle('head', 2),
   },
   {
@@ -190,8 +179,6 @@ export const LESSON_STEPS: LessonStep[] = [
     finger: 'Index and pinky',
     focus: ['leftArm', 'rightArm'],
     instruction: 'Curl and straighten the finger on each side of your hand to raise each arm.',
-    teach: 'Teach the arm strings: the index and little finger each work the arm on their side. Straighten a finger and that arm rises, curl it and the arm drops. Ask them to raise the left arm, then the right.',
-    hint: 'Tip: keep the other fingers still and curl just one outer finger at a time.',
     detector: arms,
   },
   {
@@ -200,8 +187,6 @@ export const LESSON_STEPS: LessonStep[] = [
     finger: 'Middle finger',
     focus: ['body'],
     instruction: 'Curl your middle finger and hold it: the puppet bows. Straighten it to stand tall.',
-    teach: 'Teach the middle finger: it works the cream body string. Curl it and the puppet bows to the audience, straighten it and the puppet stands tall. Ask them to take a slow bow.',
-    hint: 'Tip: curl the middle finger down towards the palm and hold it for a heartbeat before straightening.',
     detector: () => cycle('body', 1, { low: 0.3, high: 0.65, holdLowMs: 500 }),
   },
   {
@@ -210,8 +195,6 @@ export const LESSON_STEPS: LessonStep[] = [
     finger: 'Ring finger',
     focus: ['skirt'],
     instruction: 'Curl your ring finger, then straighten it to flare the ghera skirt.',
-    teach: 'Teach the ring finger: it works the pink skirt string. Curl it, then straighten it, and the ghera skirt flares like a dancer’s. Ask them to make the skirt flare.',
-    hint: 'Tip: the ring finger likes to move with the middle one, so curl both, then straighten the ring finger.',
     detector: () => cycle('skirt', 1),
   },
   {
@@ -220,24 +203,6 @@ export const LESSON_STEPS: LessonStep[] = [
     finger: 'Whole hand',
     focus: [],
     instruction: 'All together now: open your hand and wave hello to the audience!',
-    teach: 'Tell them all the strings are learnt. For their first real move, ask them to open a hand and wave hello to the audience.',
-    hint: 'Tip: an open hand, swung left and right two or three times.',
     detector: waveHello,
   },
 ];
-
-export const LESSON_PREFIX = '[LESSON]';
-
-export function stepNote(index: number, praisePrevious: boolean): string {
-  const step = LESSON_STEPS[index];
-  const praise = praisePrevious ? 'The student just did the previous step well; praise them in a few words. ' : '';
-  return `${LESSON_PREFIX} Step ${index + 1} of ${LESSON_STEPS.length}: ${step.title}. ${praise}${step.teach} Use at most two short sentences.`;
-}
-
-export function hintNote(index: number): string {
-  return `${LESSON_PREFIX} The student is still working on "${LESSON_STEPS[index].title}". ${LESSON_STEPS[index].hint} One sentence only.`;
-}
-
-export const GRADUATION_NOTE = `${LESSON_PREFIX} The student has learnt every string and waved to the audience. Congratulate them warmly in one sentence, then tell them they can keep playing the puppets with their hands, or press a button below the stage to watch the troupe perform: a ghoomar dance, a royal greeting, or a tiny story. Two short sentences in total.`;
-
-export const SKIP_NOTE = `${LESSON_PREFIX} The student skipped the lesson. Say that is fine in a few words, then tell them they can play the puppets with their hands, or press a button below the stage to watch a ghoomar dance, a royal greeting, or a tiny story. Two short sentences in total.`;

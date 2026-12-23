@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { Camera, CameraOff, Hand, Mic, MicOff, VideoOff } from 'lucide-react';
+import { VideoOff } from 'lucide-react';
 import { drawHandOverlay } from '@/lib/hands/overlay';
 import { STRINGS } from '@/lib/hands/strings';
 import type { ShowBus } from '@/lib/show/bus';
@@ -12,7 +12,7 @@ export type CameraState = 'off' | 'starting' | 'on' | 'blocked';
 
 /**
  * Owns the puppeteer's camera stream. Frames stay in the browser: the stream feeds
- * the self-view and the hand tracker, and is never published to the channel.
+ * the self-view and the hand tracker, without uploading video.
  */
 export function useCamera(enabled: boolean) {
   const [video, setVideo] = useState<HTMLVideoElement | null>(null);
@@ -136,121 +136,6 @@ export function SelfView({
   );
 }
 
-function ToggleChip({
-  icon,
-  label,
-  on,
-  onClick,
-  disabled,
-  withSwitch,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  on: boolean;
-  onClick: () => void;
-  disabled?: boolean;
-  withSwitch?: boolean;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-pressed={on}
-      className={cn('paper-btn gap-2.5 px-4 py-2 text-left', on ? 'bg-plum' : 'bg-dusk-deep')}
-    >
-      {icon}
-      <span className="leading-tight">
-        <span className="block text-xs font-semibold text-cream">{label}</span>
-        <span className="block text-[11px] text-sand/75">{on ? 'On' : 'Off'}</span>
-      </span>
-      {withSwitch && (
-        <span
-          aria-hidden
-          className={cn(
-            'relative ml-1 h-5 w-9 rounded-full transition-colors',
-            on ? 'bg-marigold' : 'bg-plum-deep ring-1 ring-sand/30',
-          )}
-        >
-          <span
-            className={cn(
-              'absolute top-0.5 h-4 w-4 rounded-full bg-cream transition-transform',
-              on ? 'translate-x-[18px]' : 'translate-x-0.5',
-            )}
-          />
-        </span>
-      )}
-    </button>
-  );
-}
-
-export function ControlBar({
-  live,
-  handControl,
-  onToggleHandControl,
-  micEnabled,
-  onToggleMic,
-  cameraOn,
-  onToggleCamera,
-  primary,
-}: {
-  live: boolean;
-  handControl: boolean;
-  onToggleHandControl: () => void;
-  micEnabled: boolean;
-  onToggleMic?: () => void;
-  cameraOn: boolean;
-  onToggleCamera: () => void;
-  primary: React.ReactNode;
-}) {
-  return (
-    <div
-      role="toolbar"
-      aria-label="Show controls"
-      className="flex flex-wrap items-center justify-center gap-2 sm:gap-3"
-    >
-      <ToggleChip
-        icon={<Hand className="h-5 w-5 text-marigold" aria-hidden />}
-        label="Hand Control"
-        on={handControl}
-        onClick={onToggleHandControl}
-        withSwitch
-      />
-      {onToggleMic && <ToggleChip
-        icon={
-          live && micEnabled ? (
-            <Mic className="h-5 w-5 text-marigold" aria-hidden />
-          ) : (
-            <MicOff className="h-5 w-5 text-sand/70" aria-hidden />
-          )
-        }
-        label="Mic"
-        on={live && micEnabled}
-        onClick={() => onToggleMic?.()}
-        disabled={!live}
-      />}
-      <ToggleChip
-        icon={
-          cameraOn ? (
-            <Camera className="h-5 w-5 text-marigold" aria-hidden />
-          ) : (
-            <CameraOff className="h-5 w-5 text-sand/70" aria-hidden />
-          )
-        }
-        label="Camera"
-        on={cameraOn}
-        onClick={onToggleCamera}
-      />
-      {primary}
-    </div>
-  );
-}
-
-/**
- * Which finger works which string, with live tension bars for each puppet so the
- * puppeteer can see exactly what every finger is doing. Bars are written straight
- * to the DOM each frame (no React re-render).
- */
 export function StringGuide({ bus, live }: { bus: RefObject<ShowBus>; live: boolean }) {
   const bars = useRef<(HTMLSpanElement | null)[]>([]);
 

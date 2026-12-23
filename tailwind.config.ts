@@ -7,7 +7,6 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "*.{js,ts,jsx,tsx,mdx}",
-    "./node_modules/agora-agent-uikit/dist/**/*.{js,mjs}",
   ],
   theme: {
   	extend: {

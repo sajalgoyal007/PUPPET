@@ -1,7 +1,6 @@
 'use client';
 
 import { useCallback, useState, type ReactNode, type RefObject } from 'react';
-import { Users } from 'lucide-react';
 import type { StringPart } from '@/lib/hands/strings';
 import type { ShowBus } from '@/lib/show/bus';
 import { handPoints, type Point } from '@/lib/show/puppet-pose';
@@ -14,10 +13,10 @@ type StageProps = {
   curtainsOpen: boolean;
   energy: number;
   sunset: number;
-  viewers: number;
+  label?: string;
   /** Hand controls and gesture actions from the tracker. */
   bus: RefObject<ShowBus>;
-  /** Strings the Guru is teaching right now. */
+  /** Strings in the lesson right now. */
   focus?: StringPart[];
   /** Short-lived callout at the top of the stage (gesture feedback). */
   banner?: ReactNode;
@@ -42,7 +41,7 @@ export function Stage({
   curtainsOpen,
   energy,
   sunset,
-  viewers,
+  label = 'Live stage',
   bus,
   focus,
   banner,
@@ -60,13 +59,16 @@ export function Stage({
 
   const handlePointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
-    setPointer({ x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height });
+    setPointer({ x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) });
   }, []);
 
   return (
     <div
       className="relative w-full overflow-hidden rounded-[22px] shadow-[0_3px_0_rgba(20,3,8,0.7),0_18px_30px_rgba(20,3,8,0.5)] ring-2 ring-marigold/70"
       style={{ touchAction: live ? 'none' : 'auto' }}
+      onPointerDown={handlePointerMove}
+      onPointerCancel={() => setPointer(null)}
+      onPointerUp={e => { if (e.pointerType === 'touch') setPointer(null); }}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setPointer(null)}
     >
@@ -89,14 +91,8 @@ export function Stage({
           <span
             className={`h-2.5 w-2.5 rounded-full ${live ? 'kp-live-dot bg-[#ff3b3b]' : 'bg-sand/60'}`}
           />
-          {live ? 'Live Show' : 'Curtain closed'}
+          {live ? label : 'Curtain closed'}
         </span>
-        {live && viewers > 0 && (
-          <span className="paper-btn pointer-events-auto bg-dusk-deep/90 px-3 py-1 text-xs sm:text-sm">
-            <Users className="h-3.5 w-3.5" aria-hidden />
-            {viewers} {viewers === 1 ? 'viewer' : 'viewers'}
-          </span>
-        )}
       </div>
 
       {banner && curtainsOpen && (

@@ -234,7 +234,7 @@ function Strings({ pose, focus }: { pose: PuppetPose; focus: StringPart[] }) {
         const pull = Math.max(0, Math.min(1, pose[PULL_KEY[s.part]]));
         const from = taklaPoint(pose, s.taklaX);
         const to = ends[s.part];
-        // While the Guru teaches a string, it glows and the others fade back.
+        // While a lesson highlights a string, it glows and the others fade back.
         const focused = focus.includes(s.part);
         const dimmed = focus.length > 0 && !focused;
         return (

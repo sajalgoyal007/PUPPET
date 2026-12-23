@@ -10,29 +10,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Kathputli – Live Puppet Show',
-  description:
-    'Move the strings of Raja and Rani, practise with your hands and watch a Rajasthani puppet story.',
-  icons: {
-    icon: [
-      { url: '/favicon.ico' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-    ],
-    apple: [{ url: '/apple-touch-icon.png' }],
-    other: [
-      {
-        url: '/android-chrome-192x192.png',
-        sizes: '192x192',
-        type: 'image/png',
-      },
-      {
-        url: '/android-chrome-512x512.png',
-        sizes: '512x512',
-        type: 'image/png',
-      },
-    ],
-  },
+  title: 'KalaVerse · Kathputli Duet Studio',
+  description: 'Choreograph a puppet duet, make music with your gestures and turn Rajasthan-inspired kathputli into a motion print.',
+  icons: { icon: '/mark.svg' },
 };
 
 export default function RootLayout({

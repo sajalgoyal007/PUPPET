@@ -26,6 +26,8 @@ export const ACTION_MS: Record<PuppetActionKind, number> = {
  * Lives in a ref so 30–60 fps updates never re-render React.
  */
 export type ShowBus = {
+  directing?: 0 | 1;
+  mix?: (poses: import('./duet').Pair, now: number) => import('./duet').Pair;
   controls: [PuppetControl | null, PuppetControl | null];
   actions: PuppetAction[];
   /** Latest tracked hands for the self-view overlay, and when they were seen. */

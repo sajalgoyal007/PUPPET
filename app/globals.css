@@ -2,198 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light theme (default). Dark tokens apply when the OS prefers dark mode. */
 :root {
-  color-scheme: light;
-
-  /* --- Agora light token set --- */
-
-  /* Backgrounds */
-  --background:       220 20% 98%;
-  --surface:          220 18% 96%;
-  --surface-elevated: 220 16% 94%;
-
-  /* Semantic surface aliases */
-  --card:             0 0% 100%;
-  --card-foreground:  220 25% 12%;
-  --popover:          0 0% 100%;
-  --popover-foreground: 220 25% 12%;
-  --muted:            220 14% 94%;
-
-  /* Borders / inputs */
-  --border:           220 13% 88%;
-  --input:            220 13% 88%;
-
-  /* Foreground */
-  --foreground:       220 25% 12%;
-  --muted-foreground: 220 10% 42%;
-
-  /* Brand — Agora cyan */
-  --primary:            194 100% 42%;
-  --primary-foreground: 220 25% 12%;
-
-  /* Secondary — quiet surface-level control */
-  --secondary:            220 14% 94%;
-  --secondary-foreground: 220 25% 12%;
-
-  /* Accent — same hue as primary */
-  --accent:            194 100% 42%;
-  --accent-foreground: 220 25% 12%;
-
-  /* Destructive — end call, error states only */
-  --destructive:            0 72% 52%;
-  --destructive-foreground: 0 0% 100%;
-
-  /* Focus ring */
-  --ring: 194 100% 42%;
-
-  /* Radius base (8px) */
-  --radius: 0.5rem;
-
-  /* Charts */
-  --chart-1: 194 100% 42%;
-  --chart-2: 220 10% 45%;
-  --chart-3: 220 10% 35%;
-  --chart-4: 0 72% 52%;
-  --chart-5: 150 50% 40%;
-
-  /* Sidebar */
-  --sidebar-background:         0 0% 100%;
-  --sidebar-foreground:         220 25% 12%;
-  --sidebar-primary:            194 100% 42%;
-  --sidebar-primary-foreground: 220 25% 12%;
-  --sidebar-accent:             220 14% 94%;
-  --sidebar-accent-foreground:  220 25% 12%;
-  --sidebar-border:             220 13% 88%;
-  --sidebar-ring:               194 100% 42%;
-
-  /*
-   * AgentVisualizer: same order as dark — cool/primary at bar bottom, soft mid, purple at top.
-   * Light: blue ≈ cyan role; dark: overridden below (cyan → soft → purple).
-   */
-  --viz-stop-1: 225 92% 50%;
-  --viz-stop-2: 220 14% 78%;
-  --viz-stop-3: 285 58% 48%;
-
   --font-sans: 'Baloo 2 Variable';
   --font-display: 'Rozha One';
   --font-brand: 'Yatra One';
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-
-    /* --- Agora dark token set --- */
-
-    --background:       220 14% 5%;
-    --surface:          220 12% 9%;
-    --surface-elevated: 220 10% 13%;
-
-    --card:             220 12% 9%;
-    --card-foreground:  220 15% 95%;
-    --popover:          220 10% 13%;
-    --popover-foreground: 220 15% 95%;
-    --muted:            220 12% 9%;
-
-    --border:           220 10% 18%;
-    --input:            220 10% 18%;
-
-    --foreground:       220 15% 95%;
-    --muted-foreground: 220 10% 50%;
-
-    --primary:            194 100% 50%;
-    --primary-foreground: 220 14% 5%;
-
-    --secondary:            220 10% 13%;
-    --secondary-foreground: 220 15% 95%;
-
-    --accent:            194 100% 50%;
-    --accent-foreground: 220 14% 5%;
-
-    --destructive:            0 72% 58%;
-    --destructive-foreground: 0 0% 100%;
-
-    --ring: 194 100% 50%;
-
-    --chart-1: 194 100% 50%;
-    --chart-2: 220 10% 60%;
-    --chart-3: 220 10% 40%;
-    --chart-4: 0 72% 58%;
-    --chart-5: 150 60% 45%;
-
-    --sidebar-background:         220 12% 9%;
-    --sidebar-foreground:         220 15% 95%;
-    --sidebar-primary:            194 100% 50%;
-    --sidebar-primary-foreground: 220 14% 5%;
-    --sidebar-accent:             220 10% 13%;
-    --sidebar-accent-foreground:  220 15% 95%;
-    --sidebar-border:             220 10% 18%;
-    --sidebar-ring:               194 100% 50%;
-
-    /* Agent visualizer accent ramp used by the current conversation UI. */
-    --viz-stop-1: 194 100% 58%;
-    --viz-stop-2: 215 42% 72%;
-    --viz-stop-3: 272 62% 72%;
-  }
-}
-
-body {
-  font-family: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: hsl(var(--foreground));
-  background-color: hsl(var(--background));
-}
-
-/* --- Entry animations --- */
-
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fade-up 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-fade-up-d1 { animation-delay: 60ms; }
-.animate-fade-up-d2 { animation-delay: 120ms; }
-.animate-fade-up-d3 { animation-delay: 180ms; }
-
-/* --- MicButtonWithVisualizer: force a true circle ---
-   The parent flex can stretch the <button> unevenly. */
-.conversation-mic-host {
-  flex-shrink: 0;
-}
-.conversation-mic-host > button {
-  aspect-ratio: 1 / 1;
-  width: 3rem;
-  height: 3rem;
-  min-width: 3rem;
-  min-height: 3rem;
-  max-width: 3rem;
-  max-height: 3rem;
-  border-radius: 9999px;
-  padding: 0;
-  box-sizing: border-box;
-  overflow: visible; /* Web Audio bar visualizer in bottom band; avoid clipping */
-}
-@media (min-width: 640px) {
-  .conversation-mic-host > button {
-    width: 3.5rem;
-    height: 3.5rem;
-    min-width: 3.5rem;
-    min-height: 3.5rem;
-    max-width: 3.5rem;
-    max-height: 3.5rem;
-  }
-}
-
+body { font-family: var(--font-sans),system-ui,sans-serif; background:#240c20; }
 /* ==========================================================================
    Kathputli paper-cut theme
    Every surface reads as a layer of hand-cut paper: grain, a darker backing
@@ -402,3 +216,73 @@ body {
     width: min(100cqw, calc(100cqh * 1000 / 560));
   }
 }
+
+/* KalaVerse studio */
+.kv { --gold:#ffcd76;--edging:#f2b27647;--muted:#e3bfae;--coral:#ff9278;
+  background:radial-gradient(ellipse at 25% 35%,#54162c 0%,transparent 72%),#210d1c;
+  color:#fff1d6;padding-bottom:22px }
+.kv button:focus-visible,.kv input:focus-visible,.kv a:focus-visible{outline:3px solid #74e4ca;outline-offset:3px}
+.kv button:disabled{opacity:.52;cursor:not-allowed}
+.topbar,.studio-grid{width:min(1190px,95%);margin:auto}
+.topbar,.brand,.utilities,.topbar nav,.tools,.moves,.role-picker,.transport,.line-title,.lane,.resets{display:flex;align-items:center}
+.topbar,.tools,.line-title,.resets{justify-content:space-between;gap:10px}
+.topbar{padding:14px 0;min-height:78px}
+.brand{gap:10px}
+.brand h1{font:28px/1 var(--font-brand);color:var(--gold)}
+.brand span,.line-title small,.artwork label{font:600 10px/1.5 system-ui;letter-spacing:.18em;color:var(--muted)}
+.topbar nav,.role-picker{padding:4px;gap:3px;background:#190917;border:1px solid var(--edging);border-radius:30px}
+.utilities,.moves,.transport{gap:8px}
+:is(.topbar,.mixer,.artwork) button{display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:38px;font-size:15px;line-height:1.15;font-weight:550;padding:8px 14px;border:1px solid var(--edging);border-radius:12px;background:#ffffff06;transition:background .18s,transform .18s}
+:is(.topbar,.mixer,.artwork) button:enabled:hover{background:#773248;transform:translateY(-1px)}
+:is(.topbar nav,.role-picker) button{border:0;border-radius:28px;background:none;color:var(--muted);min-height:32px}
+.kv button.gold,.kv button.gold:enabled:hover,.topbar nav button[aria-pressed=true],.role-picker button[aria-pressed=true]{background:var(--gold);color:#361023;font-weight:700}
+.kv button.hot,.kv button.hot:enabled:hover,.role-picker button:nth-child(2)[aria-pressed=true]{background:var(--coral);color:#361023;font-weight:700}
+.topbar .utilities button[aria-pressed=true]{color:#72ddc1}
+.kv dialog{max-width:min(92vw,520px);margin:auto;border:1px solid #bc8455;border-radius:24px;background:#2f1025;color:var(--cream);padding:26px}
+.kv dialog::backdrop{background:#120513bf;backdrop-filter:blur(4px)}
+.kv dialog p{margin:14px 0}
+.kv dialog a{color:var(--gold);text-decoration:underline}
+.kv .kp-scallop{height:11px;opacity:.7}
+.studio-grid{display:grid;grid-template-columns:minmax(0,2.28fr) minmax(310px,1fr);gap:clamp(18px,2.6vw,42px);padding-top:22px;align-items:start}
+.workbench,.artwork,.story{min-width:0}
+.line-title,.kv dialog h2{font:clamp(22px,2vw,30px)/1.2 var(--font-display);color:var(--gold)}
+.line-title{margin-bottom:13px}
+.theatre{position:relative;isolation:isolate}
+.monitor{position:absolute;z-index:2;bottom:8px;right:8px;width:clamp(105px,21%,162px);pointer-events:none}
+.camera-note,.feedback,.artwork p,.artwork>small{font-size:14px;line-height:1.35;color:var(--muted)}
+.camera-note{margin-top:10px;text-align:center}
+.mixer,.artwork,.strings{background:linear-gradient(142deg,#4c192eeb,#300e24);border:1px solid var(--edging);border-radius:22px;box-shadow:0 12px 32px #15051045}
+.mixer{margin-top:18px;padding:15px 18px 12px}
+.tools,.transport{flex-wrap:wrap}
+.moves button{text-transform:capitalize;padding:6px 10px}
+.moves kbd{font:12px system-ui;color:var(--gold);border:1px solid var(--edging);padding:2px 5px;border-radius:5px}
+.timeline{display:grid;gap:6px;margin:13px 0}
+.lane{color:var(--gold);gap:8px;font-weight:600;font-size:14px}
+.lane1{color:var(--coral)}
+.lane>span{width:34px}
+.rail{display:flex;align-items:center;position:relative;flex:1;height:27px;gap:2px;border-radius:5px;background:repeating-linear-gradient(to right,#15091a90 0 calc(6.25% - 1px),#f8bf7938 calc(6.25% - 1px) 6.25%);padding:0 2px}
+.rail i{flex:1;background:currentColor;border-radius:3px}
+.rail b{position:absolute;top:-2px;height:31px;width:3px;background:white;box-shadow:0 0 6px #fff}
+.rail small{margin:auto;color:var(--muted)}
+.clock{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.transport .square,.utilities button:last-child{padding:8px 10px}
+.feedback{margin-top:11px}
+.artwork,.strings{padding:22px}
+.artwork .line-title{font-size:24px}
+.rosette{width:min(97%,286px);margin:18px auto 21px;filter:drop-shadow(0 3px 6px #1b081e)}
+.artwork input:not([hidden]){background:#20091999;border:1px solid var(--edging);margin:6px 0 0;padding:8px 12px;font-size:18px;width:100%;border-radius:10px;color:#fff2d7}
+.artwork p{margin:12px 0 16px}
+.exports{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exports button{padding:10px 3px;font-size:14px}
+.files{margin-top:9px}
+.resets{border-top:1px solid var(--edging);padding:9px 0 5px}
+.resets button{padding:6px 0;background:none;border:none;color:var(--gold);font-size:14px}
+.artwork>small{font-size:12px}
+.story{display:grid;gap:14px}
+.strings{padding:14px}
+@media(min-width:960px) and (max-height:830px){
+ .topbar{padding:8px 0;min-height:64px}.studio-grid{padding-top:14px;max-width:1090px}.rosette{max-width:210px;margin:8px auto}.artwork{padding:17px}.mixer{margin-top:13px;padding:11px 14px}.timeline{margin:8px 0}.line-title{margin-bottom:9px}.rail{height:20px}.rail b{height:24px}
+}
+@media(max-width:1060px){.moves kbd{display:none}.moves{gap:4px}.moves button{padding:6px 8px}.artwork{padding:16px}.tools{gap:7px}.mixer{padding:12px}.studio-grid{gap:16px}}
+@media(max-width:910px){.studio-grid{grid-template-columns:1fr;max-width:740px}.topbar{flex-wrap:wrap;max-width:740px}.topbar nav{order:3;width:100%}.topbar nav button{flex:1}.rosette{max-width:242px}.brand h1{font-size:24px}.brand span{font-size:8px}.brand svg{width:36px}.utilities button{font-size:13px;padding:7px}.utilities{gap:5px}.artwork{padding:22px}.kv .kp-scallop{height:8px}.line-title small{font-size:9px}.kv .studio-grid{padding-top:12px}.story{display:flex;flex-direction:column}.story>div{height:auto}}
+@media(max-width:560px){.brand{gap:5px}.tools{justify-content:center}.role-picker,.moves{width:100%}.role-picker button,.moves button{flex:1}.mixer button{font-size:14px;padding:7px 9px}.transport{gap:6px}.transport .square{padding:6px}.clock{order:5;flex:1;text-align:center;white-space:nowrap;font-size:12px}.transport button.hot,.transport button.gold{flex:auto}.rail{gap:1px;height:21px}.rail b{height:25px}.topbar{padding:10px 0}.feedback{font-size:13px}.theatre .paper-btn{font-size:11px;padding:4px 8px}}

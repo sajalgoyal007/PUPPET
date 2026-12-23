@@ -1,8 +1,7 @@
 import { REST_POSE, type PuppetPose } from './puppet-pose';
 
 // Automatic, puppeteer-level performances. Each is a function of time that returns
-// both puppets' poses (plus an optional prop), and a few timed narration beats for
-// the Guru. While one runs, the puppets ignore the hands.
+// both puppets' poses (plus an optional prop), and a few timed caption cues.
 
 export type PerformanceId = 'ghoomar' | 'greeting' | 'jewel';
 
@@ -19,11 +18,9 @@ export type Performance = {
   /** Seconds. */
   duration: number;
   frame: (t: number) => PerformanceFrame;
-  /** Narration notes for the Guru, at seconds from the start. */
-  beats: { t: number; note: string }[];
+  beats: { t: number }[];
 };
 
-export const PERFORMANCE_PREFIX = '[PERFORMANCE]';
 
 type Pose = Partial<PuppetPose>;
 type Key = [number, Pose];
@@ -161,9 +158,9 @@ const ghoomar: Performance = {
     };
   },
   beats: [
-    { t: 0, note: 'The puppets begin a ghoomar dance, about twenty seconds long. Announce it with excitement in one short sentence.' },
-    { t: 9, note: 'The Rani spins faster and her ghera flares while the Raja keeps the dhol beat. Cheer them on in one short sentence.' },
-    { t: 18, note: 'The dance ends with a namaste bow. Ask the audience for a big clap in one short sentence.' },
+    { t: 0 },
+    { t: 9 },
+    { t: 18 },
   ],
 };
 
@@ -219,8 +216,8 @@ const greeting: Performance = {
     return { raja: withPulls(life(raja, t, 0)), rani: withPulls(life(rani, t, 1.7)), jewel: null };
   },
   beats: [
-    { t: 0, note: 'The Raja and the Rani step forward to greet the audience. Introduce them grandly in one short sentence.' },
-    { t: 6, note: 'They bow with a namaste. Say "Khamma ghani!" and welcome everyone in one short sentence.' },
+    { t: 0 },
+    { t: 6 },
   ],
 };
 
@@ -305,11 +302,11 @@ const jewel: Performance = {
     return { raja: withPulls(life(raja, t, 0)), rani: withPulls(life(rani, t, 1.7)), jewel: jewelSpec };
   },
   beats: [
-    { t: 0, note: 'Scene 1 of 5 of a tiny story, "The Lost Jewel": the Rani is sad because she has lost her precious jewel, and the Raja walks in. Narrate in one short sentence.' },
-    { t: 7, note: 'Scene 2 of 5: the Raja searches the desert stage high and low, peering into the sand. One short sentence.' },
-    { t: 15.5, note: 'Scene 3 of 5: the Raja finds the sparkling jewel and leaps for joy! One short, excited sentence.' },
-    { t: 22, note: 'Scene 4 of 5: the Raja bows and returns the jewel, and the Rani twirls with happiness. One short sentence.' },
-    { t: 30.5, note: 'Scene 5 of 5: they dance together and take a bow. End the tale with a one-line moral and ask for applause.' },
+    { t: 0 },
+    { t: 7 },
+    { t: 15.5 },
+    { t: 22 },
+    { t: 30.5 },
   ],
 };
 

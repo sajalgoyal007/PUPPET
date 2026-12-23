@@ -94,7 +94,7 @@ export function PracticeGuide({ open, show, beat, step, waiting }: Props) {
         </p>
         <details className="text-sm text-sand/90">
           <summary className="cursor-pointer text-marigold">About this stage</summary>
-          <p className="mt-2">A digital interpretation of kathputli. Built on Akshay Nandwana’s <a className="underline" href="https://github.com/anandwana001/kathputli-app" target="_blank" rel="noreferrer">open-source app</a>. Story cues are prewritten. No mic or AI chat in this mode.</p>
+          <p className="mt-2">A digital interpretation of kathputli. Built on Akshay Nandwana’s <a className="underline" href="https://github.com/anandwana001/kathputli-app" target="_blank" rel="noreferrer">open-source app</a>. Story cues are prewritten. Narration uses voices on your device.</p>
         </details>
       </div>
     </PaperPanel>
