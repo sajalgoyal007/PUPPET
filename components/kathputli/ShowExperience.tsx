@@ -7,6 +7,8 @@ import { HandMapper } from '@/lib/hands/mapping';
 import { createShowBus } from '@/lib/show/bus';
 import { cueFor } from '@/lib/show/gesture-script';
 import { performanceById, type PerformanceId } from '@/lib/show/performances';
+import { Headphones } from 'lucide-react';
+import { narration, type Language } from '@/lib/show/narration';
 import { PracticeGuide } from './PracticeGuide';
 import { PaperDefs } from './paper/Paper';
 import { SelfView, StringGuide, useCamera } from './ShowControls';
@@ -22,6 +24,8 @@ import { roles } from '@/lib/show/duet';
 
 export function ShowExperience() {
   const [studio, setStudio] = useState(true);
+  const [language, setLanguage] = useState<Language>('en');
+  const [sound, setSound] = useState(false);
   const [beat, setBeat] = useState(0);
   const [cameraOn, setCameraOn] = useState(false);
   const [toast, setToast] = useState('');
@@ -108,7 +112,22 @@ export function ShowExperience() {
     [stopPerformance],
   );
 
-  useEffect(() => () => perfTimers.current.forEach(clearTimeout), []);
+  useEffect(() => {
+    const onVisibility = () => { if (document.hidden) stopPerformance(); };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      perfTimers.current.forEach(clearTimeout);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [stopPerformance]);
+
+  function playHindiStory() {
+    setStudio(false);
+    setLanguage('hi');
+    setSound(true);
+    setToast('');
+    startPerformance('jewel');
+  }
 
   const step = lesson.mode === 'lesson' ? lesson.stepIndex : null;
   const recording = duet.mode === 'record';
@@ -125,7 +144,12 @@ export function ShowExperience() {
     <main className="studio-grid">
       <section className="workbench" aria-label="Puppet stage">
         <div className="line-title"><h2>{studio ? 'Kathputli duet' : 'Story theatre'}</h2>
-          <small>{studio ? 'TWO PUPPETS  /  08 SEC' : 'RAJA & RANI'}</small></div>
+          {studio || (!activePerf && step === null)
+            ? <button type="button" lang="hi" className="listen-hi" disabled={duet.busy} onClick={playHindiStory}>
+                <Headphones size={16} aria-hidden/> हिन्दी में सुनें
+              </button>
+            : <small>RAJA &amp; RANI</small>}
+        </div>
         <div className="theatre">
           <Stage live curtainsOpen energy={1} sunset={activePerf ? beat / 5 : 0.32}
             bus={bus} focus={lessonFocus} label={label}
@@ -133,6 +157,9 @@ export function ShowExperience() {
           {cameraOn && <div className="monitor"><SelfView cameraState={camera.state}
             setVideo={camera.setVideo} bus={bus} trackerStatus={tracker.status} handCount={tracker.handCount}/></div>}
         </div>
+        {activePerf && <p className="stage-caption" lang={language} aria-live="polite">
+          {narration[activePerf][beat][language]}
+        </p>}
         {cameraOn && <div className="camera-note">{lessonActive ? 'Left hand moves Raja · Right hand moves Rani' : waiting}</div>}
         {studio ? <Mixer studio={duet}/> : <LessonCard mode={lesson.mode} stepIndex={lesson.stepIndex} step={lesson.step}
           view={lesson.view} active={lessonActive} waitingReason={waiting} onSkip={lesson.skip}
@@ -140,7 +167,8 @@ export function ShowExperience() {
           running={activePerf ? performanceById(activePerf) : null} onPerform={startPerformance} onStop={stopPerformance}/>}
       </section>
       {studio ? <Artwork studio={duet}/> : <aside className="story">
-        <PracticeGuide open show={activePerf} beat={beat} step={step}
+        <PracticeGuide language={language} setLanguage={setLanguage} sound={sound} setSound={setSound}
+          show={activePerf} beat={beat} step={step}
           waiting={step!==null && !lessonActive ? waiting : null}/>
         <div className="strings"><StringGuide bus={bus} live={lessonActive}/></div>
       </aside>}

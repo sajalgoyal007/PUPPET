@@ -1,1 +1,1 @@
-export { PracticeShow as default } from '@/components/kathputli/PracticeShow';
+export { ShowExperience as default } from '@/components/kathputli/ShowExperience';

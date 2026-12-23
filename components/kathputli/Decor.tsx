@@ -1,5 +1,3 @@
-// Page-level paper ornaments: the brand mark and title flourishes.
-
 /** Two little kathputli heads used as the site logo. */
 export function BrandMark({ className }: { className?: string }) {
   return (
@@ -21,25 +19,6 @@ export function BrandMark({ className }: { className?: string }) {
           <circle cx={0} cy={-3} r={1.6} fill="#c1272d" />
           <path d="M-3 12 q3 2 6 0" stroke="#c1272d" strokeWidth={2} fill="none" />
         </g>
-      </g>
-    </svg>
-  );
-}
-
-/** Paisley-arrow flourish flanking the page title. */
-export function Flourish({ className, flip }: { className?: string; flip?: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 90 30"
-      className={className}
-      style={flip ? { transform: 'scaleX(-1)' } : undefined}
-      aria-hidden
-    >
-      <g fill="none" stroke="#f2a900" strokeWidth={2.5} strokeLinecap="round">
-        <path d="M4 15 H70" />
-        <path d="M70 15 q10 -12 18 0 q-8 12 -18 0z" fill="#f2a900" />
-        <path d="M14 15 q8 -12 18 -6 M14 15 q8 12 18 6" />
-        <path d="M34 15 q8 -10 16 -5 M34 15 q8 10 16 5" />
       </g>
     </svg>
   );

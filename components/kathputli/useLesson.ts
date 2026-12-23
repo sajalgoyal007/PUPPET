@@ -17,7 +17,8 @@ const VIEW_UPDATE_MS = 100;
 // A beat between finishing a step and starting the next, so the tick is visible.
 const ADVANCE_DELAY_MS = 700;
 // Leave enough time to read the instructions.
-const MIN_STEP_MS = 4000;
+// Leave time for the longest Hindi instruction at 0.9×.
+const MIN_STEP_MS = 5800;
 
 const EMPTY: StepState = { done: false, progress: 0 };
 

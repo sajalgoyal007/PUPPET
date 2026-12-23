@@ -2,51 +2,55 @@
 
 # KalaVerse
 
-**A puppet duet you can hear, print and pass on.**
+**एक डोर आप थामिए, दूसरी मैं।**<br>
+*You pull one string. I’ll pull the other.*
 
-[**Open Duet Studio**](https://kalaverse-duets.vercel.app) &nbsp; · &nbsp; [Download Raja’s part](https://kalaverse-duets.vercel.app/raja-solo.json) &nbsp; · &nbsp; [Presentation guide](docs/innovart.md)
+[![Raja and Rani on a sunset stage beside the gold and coral motion print of their duet](public/kalaverse.jpg)](https://kalaverse-duets.vercel.app/)
 
-[![Raja and Rani on the desert stage with two movement tracks and their matching gold and coral motion print](public/kalaverse.jpg)](https://kalaverse-duets.vercel.app)
+### [Open the studio](https://kalaverse-duets.vercel.app/) &nbsp; · &nbsp; [हिन्दी ऑडियो · Preview](https://kalaverse-duets.vercel.app/hi/welcome.mp3) &nbsp; · &nbsp; [Download Raja’s solo](https://kalaverse-duets.vercel.app/raja-solo.json)
 
 [![Build and tests](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml)
-[![MIT licence](https://img.shields.io/badge/license-MIT-147e72)](LICENSE)
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsajalgoyal007%2FPUPPET&project-name=kalaverse-duets)
+[![MIT licence](https://img.shields.io/badge/License-MIT-16746c)](LICENSE)
+[![Hindi and English](https://img.shields.io/badge/Story_Theatre-Hindi_%2B_English-92294c)](#story-theatre)
 
 </div>
 
-In Rajasthan’s kathputli theatre, strings connect a puppeteer’s fingers to a character on stage. KalaVerse lets two people perform together even when they’re in different places or playing on different days. One records Raja. The other answers as Rani. Their movements become an eight-second dance, a melody and a printable pattern.
+**KalaVerse is a two-person puppet theatre inspired by Rajasthan’s kathputli tradition.** Record Raja’s part today. Send it to a friend and let them answer as Rani tomorrow. When the two puppets dance, the same gestures play a melody and draw a print you can keep.
 
-**Try it with a mouse, a touchscreen or the number keys.** The camera is optional. The studio runs in your browser without an account, microphone or API key.
+All you need is a browser. Use touch, a mouse or four keys. The camera is optional.
 
-## Your first duet
+## Story Theatre
 
-1. Open the [studio](https://kalaverse-duets.vercel.app) and press **Play duet**. Follow the gold and coral tracks as *Echoes of the Thar* plays.
-2. Pick **Rani** and press **Record Rani**. After the two-second count-in, drag across the stage or tap a move. Raja keeps his part.
-3. Play it again. Raise Rani’s arms higher on your next take and listen for the change in pitch. Watch the coral outline move.
-4. Name your piece and choose **Save duet**. Send the JSON file to a friend. They can use **Open duet** to record a new response.
+**[Open KalaVerse](https://kalaverse-duets.vercel.app/) and tap हिन्दी में सुनें above the stage.** In 38 seconds, watch Raja spot the blue glint in the sand that gives away Rani’s missing jewel.
 
-Want an empty part to fill? Download [Raja’s solo](https://kalaverse-duets.vercel.app/raja-solo.json), open it in the studio and add Rani. **New piece** clears both tracks. **Undo** swaps the current and previous versions.
+| On stage | Time | Listen to the opening |
+| --- | ---: | --- |
+| The lost jewel | 38 s | [अरे! हार से नीलम कहाँ गायब हो गया?](https://kalaverse-duets.vercel.app/hi/jewel-1.mp3) |
+| Ghoomar dance | 22 s | [ढोल की पहली थाप पर…](https://kalaverse-duets.vercel.app/hi/ghoomar-1.mp3) |
+| Royal greeting | 12 s | [देखिए, महल से राजा और रानी आ रहे हैं।](https://kalaverse-duets.vercel.app/hi/greeting-1.mp3) |
 
-| Control | What happens |
-| --- | --- |
-| `1` Wave · `2` Bow · `3` Jump · `4` Twirl | Trigger a move for the selected puppet |
-| Mouse or touch | Move across either half of the stage in free play. During a take the full stage controls your selected puppet. |
-| Camera | Your left hand moves Raja and your right hand moves Rani. Try **Story Theatre → Learn with camera** for seven guided exercises. |
-| Story Theatre | Watch a Ghoomar dance, a royal greeting or a short story with English or Hindi captions. Device narration depends on installed voices. |
+The guide includes **18 Hindi audio clips** covering the welcome, ten story cues and seven hand exercises. Hindi works without installing a voice. Switch captions between हिन्दी and English, repeat a line, mute it or adjust the pace. English narration and additional voices depend on your browser.
 
-## One performance, three files
+## Make an eight-second duet
 
-| Export | What you can do with it |
-| --- | --- |
-| **Duet · JSON** | Exchange the title and two editable movement tracks. Each part holds 96 poses sampled over eight seconds. |
-| **Art · SVG** | Print a radial design. Each spoke corresponds to a moment in the dance, with gold for Raja and coral for Rani. |
-| **Music · MIDI** | Open a 16-beat score in a music editor. Arm height helps choose the note and lateral movement controls its volume. |
+1. **Watch.** Press **Play duet** to see *Echoes of the Thar*. Follow Raja in gold and Rani in coral.
+2. **Answer.** Select **Rani → Record Rani**. After the count-in, drag across the stage. Try `1` wave, `2` bow, `3` jump or `4` twirl.
+3. **Compare.** Play the duet again. Raise Rani’s arms higher on the next take. Listen for the pitch change and watch the coral outline shift while Raja’s gold track stays put.
+4. **Pass it on.** Name the piece and choose **Save duet**. Your partner can use **Open duet** to add a part. Start with [Raja’s solo](https://kalaverse-duets.vercel.app/raja-solo.json) for a blank Rani track.
 
-The music is a new interpretation generated from your gestures. The [motion engine](lib/show/duet.ts) and [print renderer](lib/show/print.ts) use the same recorded poses.
+### What the dance leaves behind
+
+| File | What it holds | Try this |
+| --- | --- | --- |
+| **JSON** | Two editable tracks, each with 96 poses | Trade parts with a friend |
+| **SVG** | A radial print with a spoke for each sample | Print the duet as a postcard |
+| **MIDI** | A 16-beat score shaped by arm height and sideways movement | Open it in a music editor and change instruments |
+
+The [duet engine](lib/show/duet.ts) and [print renderer](lib/show/print.ts) share a clock. Every mark on the print belongs to a moment you can replay.
 
 ## Run locally
 
-Use Node.js 22 or 24 and pnpm 10.30.3.
+Use Node.js 22 or 24 and pnpm 10.30.3. No API keys or environment file are required.
 
 ```sh
 git clone https://github.com/sajalgoyal007/PUPPET.git
@@ -55,28 +59,32 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). No environment file is needed.
+Open [localhost:3000](http://localhost:3000).
 
-| Command | Purpose |
+<details>
+<summary><strong>Camera, narration and privacy</strong></summary>
+
+- In **Story Theatre → Learn with camera**, your left hand guides Raja and your right hand guides Rani. Use HTTPS or localhost. The first session downloads MediaPipe from jsDelivr and the model from Google Storage. Set `NEXT_PUBLIC_MEDIAPIPE_WASM_URL` and `NEXT_PUBLIC_HAND_MODEL_URL` at build time to self-host them.
+- Camera frames and hand landmarks stay in memory. Your latest duet draft stays in this browser when storage is available. Save the JSON before changing browser or device. Switching tabs cancels a take.
+- The Hindi narrator uses bundled, AI-generated MP3s. No microphone is needed. Selecting an optional **online** voice may send the scripted text to your browser’s speech service.
+
+</details>
+
+<details>
+<summary><strong>Testing and Vercel deployment</strong></summary>
+
+The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. GitHub Actions runs verification on Node 22 and 24. [Vercel](vercel.json) publishes the exported `out/` directory from `main`.
+
+| Command | Checks |
 | --- | --- |
-| `pnpm test` | Check caption coverage, recording, file validation, the sample duet, MIDI and SVG |
-| `pnpm run verify` | Run lint, type checks, tests, a production build and static asset checks |
-| `pnpm start` | Preview the built `out/` folder at [127.0.0.1:3000](http://127.0.0.1:3000) |
+| `pnpm test` | Captions, voice selection, Hindi clips, duet files, music and prints |
+| `pnpm run verify` | Lint, types, tests, production build, exported assets and licences |
+| `pnpm start` | Preview the build at [127.0.0.1:3000](http://127.0.0.1:3000) |
 
-### Deployment
+</details>
 
-The app uses Next.js App Router, React, TypeScript, SVG, Web Audio and MediaPipe. [Vercel configuration](vercel.json) publishes the static `out/` directory at the domain root. GitHub Actions verifies the project on Node 22 and 24. Pushes to `main` deploy to [kalaverse-duets.vercel.app](https://kalaverse-duets.vercel.app). The production build checks that the player, stylesheet, JavaScript bundles and sample files are present before publishing.
+## Project credits
 
-### Camera and privacy
+[**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s duet recorder, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
 
-- The camera needs HTTPS or localhost. The first use downloads the MediaPipe runtime from jsDelivr and a hand model from Google Storage. To self-host them, set `NEXT_PUBLIC_MEDIAPIPE_WASM_URL` and `NEXT_PUBLIC_HAND_MODEL_URL` before building.
-- Video frames and hand landmarks stay in memory. The studio stores the latest draft in this browser when storage is available. **Save a JSON file before switching browsers or domains.**
-- Keep the tab visible during a take. Switching tabs cancels the active take and preserves the last saved version.
-
-## Credits and original work
-
-KalaVerse by [Sajal Goyal](https://github.com/sajalgoyal007) builds on [anandwana001/kathputli-app](https://github.com/anandwana001/kathputli-app). The source project supplied the SVG stage and characters, hand mapping, gesture recognition, lesson detectors and three preset performances.
-
-This version adds independent recording and overdubbing, a portable duet format, the *Echoes of the Thar* example, synchronized motion prints, browser synthesis, MIDI and SVG export, bilingual caption cues and local voice narration.
-
-This is a digital interpretation of kathputli. See the [upstream MIT licence](LICENSE), [contributor licence](LICENSE.sajal) and [font credits](public/credits.txt).
+[Presentation guide](docs/innovart.md) · [Contributing](CONTRIBUTING.md) · [Original licence](LICENSE) · [Additions](LICENSE.sajal) · [Font and software notices](https://kalaverse-duets.vercel.app/credits.txt)

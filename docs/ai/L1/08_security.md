@@ -1,2 +1,2 @@
 # Privacy
-Request video only on opt-in. Keep video and landmarks in memory only. Validate file size and structure before rendering. Only numeric pose values feed the embedded SVG. Escape the exported title as XML text. Do not add upload paths or credentials.
+Request video only on opt-in. Keep video and landmarks in memory only. Validate file size and structure before rendering. Only numeric pose values feed the embedded SVG. Escape the exported title as XML text. Online browser voices require explicit selection and may send the scripted line to a speech service. Keep the Hindi narrator as the default for Hindi. Do not add upload paths or credentials.

@@ -1,5 +1,5 @@
 # Workflows
 
-Run `pnpm test` for bilingual cues, the duet engine and the sample file. Run `pnpm run verify` to also lint, typecheck, export the static site and check local references in the generated HTML. GitHub Actions runs the same command on Node 22 and 24.
+Run `pnpm test` for bilingual cues, MP3 coverage, voice selection, the duet engine and the sample file. Run `pnpm run verify` to also lint, typecheck, export the static site and check local references in the generated HTML. GitHub Actions runs the same command on Node 22 and 24.
 
 Vercel builds the production branch `main` and publishes `out/` using `vercel.json`. Show the production alias in the README after checking that it is publicly accessible. The deployment needs no secrets. Test a full playback, a new take, a file handoff and the optional camera separately.

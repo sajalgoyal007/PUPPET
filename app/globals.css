@@ -165,35 +165,7 @@ body { font-family: var(--font-sans),system-ui,sans-serif; background:#240c20; }
 .kp-unfold { animation: kp-unfold 420ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; transform-origin: 50% 0; }
 .kp-live-dot { animation: kp-live 1.4s ease-in-out infinite; }
 
-/* Toran charms swing from the cord; the audience bobs and claps. */
-@keyframes kp-swing {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
-}
-@keyframes kp-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3%); }
-}
-@keyframes kp-clap-hands {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(0.55); }
-}
-.kp-swing { animation: kp-swing 3.5s ease-in-out infinite; transform-origin: 50% 0; }
-.kp-bob { animation: kp-bob 2.4s ease-in-out infinite; }
-.kp-clap {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  transition: opacity 250ms ease;
-}
-.kp-cheer .kp-clap {
-  opacity: 1;
-  animation: kp-clap-hands 0.45s ease-in-out infinite;
-}
-.kp-cheer .kp-bob { animation-duration: 0.9s !important; }
-
 @media (prefers-reduced-motion: reduce) {
-  .kp-swing, .kp-bob, .kp-cheer .kp-clap,
   .kp-glow, .kp-unfold, .kp-live-dot, .kp-anim {
     animation: none !important;
   }
@@ -202,19 +174,6 @@ body { font-family: var(--font-sans),system-ui,sans-serif; background:#240c20; }
 @keyframes kp-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
-}
-
-/* The stage keeps its 1000:560 shape and grows to whatever room its column has. */
-.kp-stage-fit {
-  width: 100%;
-}
-@media (min-width: 1024px) {
-  .kp-stage-box {
-    container-type: size;
-  }
-  .kp-stage-fit {
-    width: min(100cqw, calc(100cqh * 1000 / 560));
-  }
 }
 
 /* KalaVerse studio */
@@ -286,3 +245,26 @@ body { font-family: var(--font-sans),system-ui,sans-serif; background:#240c20; }
 @media(max-width:1060px){.moves kbd{display:none}.moves{gap:4px}.moves button{padding:6px 8px}.artwork{padding:16px}.tools{gap:7px}.mixer{padding:12px}.studio-grid{gap:16px}}
 @media(max-width:910px){.studio-grid{grid-template-columns:1fr;max-width:740px}.topbar{flex-wrap:wrap;max-width:740px}.topbar nav{order:3;width:100%}.topbar nav button{flex:1}.rosette{max-width:242px}.brand h1{font-size:24px}.brand span{font-size:8px}.brand svg{width:36px}.utilities button{font-size:13px;padding:7px}.utilities{gap:5px}.artwork{padding:22px}.kv .kp-scallop{height:8px}.line-title small{font-size:9px}.kv .studio-grid{padding-top:12px}.story{display:flex;flex-direction:column}.story>div{height:auto}}
 @media(max-width:560px){.brand{gap:5px}.tools{justify-content:center}.role-picker,.moves{width:100%}.role-picker button,.moves button{flex:1}.mixer button{font-size:14px;padding:7px 9px}.transport{gap:6px}.transport .square{padding:6px}.clock{order:5;flex:1;text-align:center;white-space:nowrap;font-size:12px}.transport button.hot,.transport button.gold{flex:auto}.rail{gap:1px;height:21px}.rail b{height:25px}.topbar{padding:10px 0}.feedback{font-size:13px}.theatre .paper-btn{font-size:11px;padding:4px 8px}}
+
+.listen-hi {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border: 1px solid var(--edging);
+  border-radius: 2rem;
+  background: #ffcd7612;
+  font: 600 16px/1.35 var(--font-sans), sans-serif;
+}
+.listen-hi:enabled:hover { background: #ffcd7629; }
+.stage-caption {
+  color: var(--cream);
+  margin: 12px auto;
+  font-size: clamp(17px, 2vw, 21px);
+  text-align: center;
+  text-wrap: balance;
+}
+@media (max-width: 420px) {
+  .listen-hi { padding: 5px 8px; font-size: 14px; gap: 4px; }
+  .line-title { flex-wrap: wrap; font-size: 20px; }
+}
