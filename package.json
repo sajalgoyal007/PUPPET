@@ -13,7 +13,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx scripts/verify-practice.ts && node --import tsx scripts/verify-duet.ts",
-    "verify": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run build"
+    "verify": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run build && pnpm run check:export",
+    "check:export": "node scripts/check-export.mjs"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "^5.3.1",
