@@ -4,9 +4,9 @@
 
 **A puppet duet you can hear, print and pass on.**
 
-[**Open Duet Studio**](https://kalaverse-kathputli-studio.capableparsley64.chatgpt.site) &nbsp; · &nbsp; [Download Raja’s part](https://github.com/sajalgoyal007/PUPPET/raw/refs/heads/main/public/raja-solo.json) &nbsp; · &nbsp; [Presentation guide](docs/innovart.md)
+[**Open Duet Studio**](https://kalaverse-duets.vercel.app) &nbsp; · &nbsp; [Download Raja’s part](https://kalaverse-duets.vercel.app/raja-solo.json) &nbsp; · &nbsp; [Presentation guide](docs/innovart.md)
 
-[![Raja and Rani on the desert stage with two movement tracks and their matching gold and coral motion print](public/kalaverse.jpg)](https://kalaverse-kathputli-studio.capableparsley64.chatgpt.site)
+[![Raja and Rani on the desert stage with two movement tracks and their matching gold and coral motion print](public/kalaverse.jpg)](https://kalaverse-duets.vercel.app)
 
 [![Build and tests](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml)
 [![MIT licence](https://img.shields.io/badge/license-MIT-147e72)](LICENSE)
@@ -20,12 +20,12 @@ In Rajasthan’s kathputli theatre, strings connect a puppeteer’s fingers to a
 
 ## Your first duet
 
-1. Open the [studio](https://kalaverse-kathputli-studio.capableparsley64.chatgpt.site) and press **Play duet**. Follow the gold and coral tracks as *Echoes of the Thar* plays.
+1. Open the [studio](https://kalaverse-duets.vercel.app) and press **Play duet**. Follow the gold and coral tracks as *Echoes of the Thar* plays.
 2. Pick **Rani** and press **Record Rani**. After the two-second count-in, drag across the stage or tap a move. Raja keeps his part.
 3. Play it again. Raise Rani’s arms higher on your next take and listen for the change in pitch. Watch the coral outline move.
 4. Name your piece and choose **Save duet**. Send the JSON file to a friend. They can use **Open duet** to record a new response.
 
-Want an empty part to fill? Download [Raja’s solo](https://github.com/sajalgoyal007/PUPPET/raw/refs/heads/main/public/raja-solo.json), open it in the studio and add Rani. **New piece** clears both tracks. **Undo** swaps the current and previous versions.
+Want an empty part to fill? Download [Raja’s solo](https://kalaverse-duets.vercel.app/raja-solo.json), open it in the studio and add Rani. **New piece** clears both tracks. **Undo** swaps the current and previous versions.
 
 | Control | What happens |
 | --- | --- |
@@ -65,7 +65,7 @@ Open [localhost:3000](http://localhost:3000). No environment file is needed.
 
 ### Deployment
 
-The app uses Next.js App Router, React, TypeScript, SVG, Web Audio and MediaPipe. [Vercel configuration](vercel.json) publishes the static `out/` directory at the domain root. GitHub Actions verifies the project on Node 22 and 24. Import the repository on Vercel with the project root set to the repository root and production branch set to `main`.
+The app uses Next.js App Router, React, TypeScript, SVG, Web Audio and MediaPipe. [Vercel configuration](vercel.json) publishes the static `out/` directory at the domain root. GitHub Actions verifies the project on Node 22 and 24. Pushes to `main` deploy to [kalaverse-duets.vercel.app](https://kalaverse-duets.vercel.app). The production build checks that the player, stylesheet, JavaScript bundles and sample files are present before publishing.
 
 ### Camera and privacy
 
