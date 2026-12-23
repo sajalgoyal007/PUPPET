@@ -75,7 +75,9 @@
   --viz-stop-2: 220 14% 78%;
   --viz-stop-3: 285 58% 48%;
 
-  /* Font: --font-sans is supplied by next/font (Baloo 2) in app/layout.tsx. */
+  --font-sans: 'Baloo 2 Variable';
+  --font-display: 'Rozha One';
+  --font-brand: 'Yatra One';
 }
 
 @media (prefers-color-scheme: dark) {

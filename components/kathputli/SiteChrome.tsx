@@ -3,7 +3,7 @@ import { Sparkles } from 'lucide-react';
 import { BrandMark, Flourish } from './Decor';
 
 /** One compact row: brand, the show title, and who powers it. */
-export function SiteHeader() {
+export function SiteHeader({ practice = false }: { practice?: boolean }) {
   return (
     <header className="relative z-20 shrink-0">
       <div className="flex items-center gap-4 px-4 py-2 sm:px-6">
@@ -13,17 +13,19 @@ export function SiteHeader() {
             <span className="block truncate font-brand text-lg leading-tight text-cream xl:text-xl">
               Rajasthan Living Arts
             </span>
-            <span className="block truncate text-xs text-marigold">AI Folk Arts Experience</span>
+            <span className="block truncate text-xs text-marigold">{practice ? 'Interactive folk theatre' : 'AI Folk Arts Experience'}</span>
           </span>
         </div>
 
         <h1 className="mx-auto flex min-w-0 items-center gap-3 truncate font-display text-xl text-marigold sm:text-2xl xl:text-3xl">
           <Flourish className="hidden h-5 w-16 shrink-0 xl:block" />
-          <span className="truncate">AI Kathputli – Live Puppet Show</span>
+          <span className="truncate">{practice ? 'Kathputli' : 'AI Kathputli'} – Live Puppet Show</span>
           <Flourish className="hidden h-5 w-16 shrink-0 xl:block" flip />
         </h1>
 
-        {/* Agora runs the live agent and every real-time byte; Gemini Live is the Guru's brain. */}
+        {practice ? (
+          <span className="hidden rounded-full bg-plum-deep px-4 py-1.5 text-sm text-sand ring-1 ring-marigold/40 lg:block">Practice stage</span>
+        ) : (
         <div className="hidden shrink-0 items-center gap-2 rounded-full bg-dusk-deep/80 py-1 pl-3 pr-1.5 ring-1 ring-[#099dfd]/60 lg:flex">
           <span className="text-[11px] text-sand/80">Real-time AI by</span>
           <span className="flex items-center gap-1.5 rounded-full bg-cream px-2.5 py-1">
@@ -37,7 +39,7 @@ export function SiteHeader() {
             <Sparkles className="h-3.5 w-3.5 text-marigold" aria-hidden />
             Gemini Live
           </span>
-        </div>
+        </div>)}
       </div>
       <div className="kp-scallop" aria-hidden />
     </header>

@@ -10,6 +10,7 @@ import type {
   AgoraRenewalTokens,
 } from '../types/conversation';
 import { ErrorBoundary } from './ErrorBoundary';
+import { PracticeShow } from './kathputli/PracticeShow';
 import { ShowExperience } from './kathputli/ShowExperience';
 
 // Dynamically import the ConversationComponent with ssr disabled.
@@ -55,6 +56,7 @@ const AgoraProvider = dynamic(
 );
 
 export default function LandingPage() {
+  const [practice, setPractice] = useState(false);
   const [showConversation, setShowConversation] = useState(false);
 
   // Preload heavy modules on mount so they're already cached when the user
@@ -82,6 +84,10 @@ export default function LandingPage() {
       const responseData = await agoraResponse.json();
       // console.log('Agora token response: uid =', responseData.uid, 'channel =', responseData.channel);
 
+      if (!agoraResponse.ok && responseData.error === 'Agora credentials are not set') {
+        setPractice(true);
+        return;
+      }
       if (!agoraResponse.ok) {
         throw new Error(
           `Failed to generate Agora token: ${JSON.stringify(responseData)}`,
@@ -213,11 +219,13 @@ export default function LandingPage() {
     setShowConversation(false);
   };
 
+  if (practice) return <PracticeShow />;
   if (!showConversation) {
     return (
       <ShowExperience
         onStart={handleStartConversation}
         starting={isLoading}
+        onPractice={() => setPractice(true)}
         error={error}
       />
     );

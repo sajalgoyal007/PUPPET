@@ -5,6 +5,7 @@ import tseslint from 'typescript-eslint';
 const config = [
   ...coreWebVitals,
   {
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
     plugins: {
       '@typescript-eslint': tseslint.plugin,
     },

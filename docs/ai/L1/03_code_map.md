@@ -1,5 +1,7 @@
 # 03 Code Map
 
+> PracticeShow owns entry and exit. PracticeGuide presents local captions and optional device speech. lib/show/narration.ts maps performance beats to bilingual scripts.
+
 > Directory-level ownership map and where to change behavior safely.
 
 ## Top-Level Layout

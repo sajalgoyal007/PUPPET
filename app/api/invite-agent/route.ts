@@ -64,7 +64,7 @@ const FAILURE_MESSAGE =
   'Ek pal rukiye, the puppet strings are tangled. One moment!';
 
 // Gemini Live model and voice (see docs.agora.io/en/ai/models/mllm/gemini).
-const GEMINI_DEFAULT_MODEL = 'gemini-3.8-live';
+const GEMINI_DEFAULT_MODEL = 'gemini-3.1-flash-live-preview';
 const GEMINI_DEFAULT_VOICE = 'Charon';
 
 // Required for browser RTM events:
@@ -167,7 +167,6 @@ export async function POST(request: NextRequest) {
                 threshold: 0.5,
               },
             },
-            advanced_features: { enable_tools: true },
           }),
         )
       : new Agent({

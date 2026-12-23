@@ -1,36 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Baloo_2, Rozha_One, Yatra_One } from 'next/font/google';
+import '@fontsource-variable/baloo-2';
+import '@fontsource/rozha-one';
+import '@fontsource/yatra-one';
 import './globals.css';
-
-// Rozha One for display headings, Yatra One for the brand mark, Baloo 2 for UI text
-// (rounded and warm, closer to hand-lettered Rajasthani signage than a plain sans).
-// All three ship Devanagari glyphs, so Hindi lines render in the same voice.
-const display = Rozha_One({
-  weight: '400',
-  subsets: ['latin', 'devanagari'],
-  variable: '--font-display',
-});
-const brand = Yatra_One({
-  weight: '400',
-  subsets: ['latin', 'devanagari'],
-  variable: '--font-brand',
-});
-const sans = Baloo_2({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin', 'devanagari'],
-  variable: '--font-sans',
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: 'AI Kathputli – Live Puppet Show',
+  title: 'Kathputli – Live Puppet Show',
   description:
-    'Control traditional Rajasthani puppets with your hands and create a live story with an AI storyteller, powered by Agora Conversational AI.',
+    'Move the strings of Raja and Rani, practise with your hands and watch a Rajasthani puppet story.',
   icons: {
     icon: [
       { url: '/favicon.ico' },
@@ -61,7 +43,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full ${display.variable} ${brand.variable} ${sans.variable}`}
+      className="h-full"
     >
       <body className="h-full min-h-screen">{children}</body>
     </html>

@@ -9,6 +9,7 @@ import { createShowBus } from '@/lib/show/bus';
 import { cueFor } from '@/lib/show/gesture-script';
 import { PERFORMANCE_PREFIX, performanceById, type PerformanceId } from '@/lib/show/performances';
 import type { GuruMessage, LiveShowSession } from '@/lib/show/types';
+import { PracticeGuide } from './PracticeGuide';
 import { GuruPanel } from './GuruPanel';
 import { PaperDefs, PaperPanel } from './paper/Paper';
 import { ControlBar, SelfView, StringGuide, useCamera } from './ShowControls';
@@ -44,6 +45,9 @@ const CURTAIN_FALLBACK_MS = 6000;
 type ShowExperienceProps = {
   /** Present once a session is running. */
   session?: LiveShowSession;
+  practice?: 'ready' | 'playing';
+  onPractice?: () => void;
+  onClosePractice?: () => void;
   onStart?: () => void;
   starting?: boolean;
   error?: string | null;
@@ -57,6 +61,9 @@ type ShowExperienceProps = {
 
 export function ShowExperience({
   session,
+  practice,
+  onPractice,
+  onClosePractice,
   onStart,
   starting,
   error,
@@ -100,7 +107,9 @@ export function ShowExperience({
     lastVisionQuestion.current = latest.id;
     void seeStage();
   }, [session, seeStage]);
-  const live = Boolean(session);
+  const live = Boolean(session) || practice === 'playing';
+  const ready = Boolean(session?.agentConnected) || practice === 'playing';
+  const [beat, setBeat] = useState(0);
   const [handControl, setHandControl] = useState(true);
   const [cameraOn, setCameraOn] = useState(false);
   const [curtainFallback, setCurtainFallback] = useState(false);
@@ -117,17 +126,17 @@ export function ShowExperience({
 
   // The camera wakes up with the show; the viewer can switch it off any time.
   useEffect(() => {
-    setCameraOn(live);
-  }, [live]);
+    setCameraOn(live && !practice);
+  }, [live, practice]);
 
   useEffect(() => {
-    if (!live) {
+    if (!live || practice) {
       setCurtainFallback(false);
       return;
     }
     const id = setTimeout(() => setCurtainFallback(true), CURTAIN_FALLBACK_MS);
     return () => clearTimeout(id);
-  }, [live]);
+  }, [live, practice]);
 
   useEffect(() => {
     if (!gestureToast) return;
@@ -188,8 +197,8 @@ export function ShowExperience({
 
   // The Guru's kathputli school runs once hands are tracked and the Guru has joined.
   const lessonActive =
-    live && handControl && camera.state === 'on' && tracker.status === 'ready' && Boolean(session?.agentConnected);
-  const lesson = useLesson({ bus, active: lessonActive, coach: session?.onCoach });
+    live && handControl && camera.state === 'on' && tracker.status === 'ready' && ready;
+  const lesson = useLesson({ bus, active: lessonActive, initialMode: practice ? 'free' : 'lesson', coach: session?.onCoach });
   const lessonFocus = useMemo(
     () => (live && lesson.mode === 'lesson' ? lesson.step.focus : []),
     [live, lesson.mode, lesson.step],
@@ -198,7 +207,11 @@ export function ShowExperience({
     lessonRef.current = { mode: lesson.mode, onGesture: lesson.onGesture };
     bus.current.focus = lessonFocus;
   }, [lesson.mode, lesson.onGesture, lessonFocus]);
-  const lessonWaiting = !session?.agentConnected
+  const lessonWaiting = camera.state === 'blocked'
+    ? 'Camera unavailable. Allow camera access and toggle Camera, or skip the lesson.'
+    : tracker.status === 'error'
+    ? 'Tracking failed. Check your connection, toggle Hand Control or skip the lesson.'
+    : !ready
     ? 'Waiting for the Guru to arrive…'
     : !handControl
       ? 'Turn on Hand Control to start the lesson.'
@@ -215,6 +228,7 @@ export function ShowExperience({
     perfTimers.current.forEach(clearTimeout);
     perfTimers.current = [];
     bus.current.performance = null;
+    setBeat(0);
     setActivePerf(null);
   }, []);
   const startPerformance = useCallback(
@@ -225,11 +239,14 @@ export function ShowExperience({
       bus.current.actions = [];
       setActivePerf(id);
       perfTimers.current = [
-        ...show.beats.map((b) => setTimeout(() => coach?.(`${PERFORMANCE_PREFIX} ${b.note}`), b.t * 1000)),
+        ...show.beats.map((b, index) => setTimeout(() => {
+          if (practice) setBeat(index);
+          else coach?.(`${PERFORMANCE_PREFIX} ${b.note}`);
+        }, b.t * 1000)),
         setTimeout(stopPerformance, show.duration * 1000 + 300),
       ];
     },
-    [coach, stopPerformance],
+    [coach, stopPerformance, practice],
   );
   useEffect(() => {
     if (!live) stopPerformance();
@@ -237,10 +254,14 @@ export function ShowExperience({
   useEffect(() => () => perfTimers.current.forEach(clearTimeout), []);
   const practiseAgain = useCallback(() => {
     stopPerformance();
+    if (practice) {
+      setHandControl(true);
+      setCameraOn(true);
+    }
     lesson.practiseAgain();
-  }, [stopPerformance, lesson]);
+  }, [lesson, stopPerformance, practice]);
 
-  const curtainsOpen = live && (session!.agentConnected || curtainFallback);
+  const curtainsOpen = live && (ready || curtainFallback);
 
   // The crowd claps for a few seconds when the curtains first open.
   const [curtainsJustOpened, setCurtainsJustOpened] = useState(false);
@@ -258,6 +279,7 @@ export function ShowExperience({
   const energy = session?.status === 'speaking' ? 1.5 : 1;
 
   const startButton = (
+    <div className="flex flex-col items-center gap-3">
     <button
       type="button"
       onClick={onStart}
@@ -267,11 +289,14 @@ export function ShowExperience({
       {starting ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <Sparkles className="h-5 w-5" aria-hidden />}
       {starting ? 'Opening curtains…' : 'Start the Show'}
     </button>
+    {onPractice && <button type="button" onClick={onPractice} disabled={starting}
+      className="paper-btn bg-dusk-deep px-4 py-1.5 text-sm text-cream">Practice without AI</button>}
+    </div>
   );
 
   // Before the show the call to action lives on the curtains, so the bar only needs End Show.
   const primaryAction = live ? (
-    <button type="button" onClick={session!.onEnd} className="paper-btn bg-[#e0262f] px-6 py-2.5 text-base text-cream">
+    <button type="button" onClick={session?.onEnd ?? onClosePractice} className="paper-btn bg-[#e0262f] px-6 py-2.5 text-base text-cream">
       End Show
     </button>
   ) : null;
@@ -292,7 +317,7 @@ export function ShowExperience({
           />
         ) : (
           <p className="px-1 text-sm leading-relaxed text-sand/85">
-            When the show starts, your camera appears here. Raise both hands: your left hand moves the{' '}
+            {practice ? 'Try a performance first, or choose Learn with camera.' : 'When the show starts, your camera appears here.'} Raise both hands: your left hand moves the{' '}
             <span className="font-semibold text-marigold">Raja</span>, your right hand the{' '}
             <span className="font-semibold text-[#ff8fbb]">Rani</span>.
           </p>
@@ -307,7 +332,7 @@ export function ShowExperience({
   return (
     <div className="kp-page relative flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
       <PaperDefs />
-      <SiteHeader />
+      <SiteHeader practice={Boolean(practice)} />
 
       {(notice || error) && (
         <p
@@ -375,6 +400,7 @@ export function ShowExperience({
                 waitingReason={lessonWaiting}
                 onSkip={lesson.skip}
                 onPractise={practiseAgain}
+                practiceOnly={Boolean(practice)}
                 running={activePerf ? performanceById(activePerf) : null}
                 onPerform={startPerformance}
                 onStop={stopPerformance}
@@ -382,7 +408,7 @@ export function ShowExperience({
             </div>
           )}
           <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-3 gap-y-2">
-            <ControlBar
+            {(!practice || live) && <ControlBar
               live={live}
               handControl={handControl}
               onToggleHandControl={() => setHandControl((v) => !v)}
@@ -391,12 +417,15 @@ export function ShowExperience({
               cameraOn={cameraOn}
               onToggleCamera={() => setCameraOn((v) => !v)}
               primary={primaryAction}
-            />
+            />}
             {diagnostics && <div className="flex w-full justify-center">{diagnostics}</div>}
           </div>
         </section>
 
-        <aside className="order-3 h-[560px] min-h-0 min-w-0 lg:h-auto">
+        <aside className="order-3 min-h-0 min-w-0 lg:h-auto max-lg:min-h-[370px]">
+          {practice ? <PracticeGuide open={live} show={activePerf} beat={beat}
+            step={lesson.mode === 'lesson' ? lesson.stepIndex : null}
+            waiting={lesson.mode === 'lesson' && !lessonActive ? lessonWaiting : null} /> :
           <GuruPanel
             status={session?.status ?? 'offline'}
             live={live}
@@ -404,7 +433,7 @@ export function ShowExperience({
             micEnabled={session?.micEnabled ?? false}
             onToggleMic={session?.onToggleMic}
             onSendText={session?.onSendText}
-          />
+          />}
         </aside>
       </main>
 

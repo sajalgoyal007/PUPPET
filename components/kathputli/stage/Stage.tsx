@@ -66,6 +66,7 @@ export function Stage({
   return (
     <div
       className="relative w-full overflow-hidden rounded-[22px] shadow-[0_3px_0_rgba(20,3,8,0.7),0_18px_30px_rgba(20,3,8,0.5)] ring-2 ring-marigold/70"
+      style={{ touchAction: live ? 'none' : 'auto' }}
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setPointer(null)}
     >
@@ -90,7 +91,7 @@ export function Stage({
           />
           {live ? 'Live Show' : 'Curtain closed'}
         </span>
-        {live && (
+        {live && viewers > 0 && (
           <span className="paper-btn pointer-events-auto bg-dusk-deep/90 px-3 py-1 text-xs sm:text-sm">
             <Users className="h-3.5 w-3.5" aria-hidden />
             {viewers} {viewers === 1 ? 'viewer' : 'viewers'}

@@ -1,5 +1,7 @@
 # 05 Workflows
 
+> For a keyless smoke test, leave Agora values blank. Start the show, play Mini story, switch captions, stop, try Learn with camera, skip and end. Verify no token request or mic prompt.
+
 > Repeatable task recipes for common quickstart changes and validation loops.
 
 ## Run Locally

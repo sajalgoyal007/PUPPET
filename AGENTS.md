@@ -1,5 +1,7 @@
 # Agent Development Guide
 
+> The server page chooses PracticeShow when either Agora value is absent. It reuses the theatre with scripted lessons and captions. Keep all signing, mic and live agent calls out of this path. The voice-specific instructions below apply only to configured sessions.
+
 This guide is for coding agents making changes in `agent-quickstart-nextjs`.
 
 ## How to Load

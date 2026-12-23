@@ -78,6 +78,7 @@ export function LessonCard({
   waitingReason,
   onSkip,
   onPractise,
+  practiceOnly = false,
   running,
   onPerform,
   onStop,
@@ -91,6 +92,7 @@ export function LessonCard({
   waitingReason: string;
   onSkip: () => void;
   onPractise: () => void;
+  practiceOnly?: boolean;
   /** The automatic performance playing now, if any. */
   running: Performance | null;
   onPerform: (id: PerformanceId) => void;
@@ -108,7 +110,7 @@ export function LessonCard({
               : 'Play the strings with your hands, or ask the troupe to perform:'}
           </p>
           <button type="button" onClick={onPractise} className="paper-btn bg-plum px-3 py-1 text-xs text-cream">
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Practise again
+            <RotateCcw className="h-3.5 w-3.5" aria-hidden /> {practiceOnly ? 'Learn with camera' : 'Practise again'}
           </button>
         </div>
         {running ? (

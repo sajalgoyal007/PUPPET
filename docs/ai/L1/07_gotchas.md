@@ -1,5 +1,7 @@
 # 07 Gotchas
 
+> Missing voice settings open practice. Local narration needs a compatible OS voice. Tracker failures can be retried via Hand Control or skipped. Fonts ship via Fontsource.
+
 > High-impact pitfalls that regularly break session startup, transcript rendering, or lifecycle cleanup.
 
 ## Critical Runtime Pitfalls

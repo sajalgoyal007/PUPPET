@@ -1,5 +1,7 @@
 # 01 Setup
 
+> For the practice stage, install and run dev with no credentials. The setup below applies to live voice. Run pnpm run doctor --voice for a presence check.
+
 > Environment setup, commands, and safe verification flow for this quickstart.
 
 ## Runtime Requirements

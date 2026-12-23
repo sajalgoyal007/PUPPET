@@ -1,5 +1,7 @@
 # 06 Interfaces
 
+> The voice credentials below are required only for live conversations. The practice path uses no server API or credentials. Existing API contracts are unchanged.
+
 > Contracts at repo boundaries: API routes, env vars, runtime events, and shared TypeScript payloads.
 
 ## HTTP Route Contracts

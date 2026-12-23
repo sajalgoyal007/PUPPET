@@ -1,5 +1,7 @@
 # 02 Architecture
 
+> app/page.tsx selects PracticeShow without a complete Agora pair. Practice reuses ShowExperience and local story beats, bypassing LandingPage, RTC, RTM, microphone and token routes.
+
 > Runtime architecture for browser RTC/RTM, Next.js route handlers, and Agora managed agent session.
 
 ## High-Level Shape

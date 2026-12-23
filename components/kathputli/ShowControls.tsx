@@ -25,6 +25,10 @@ export function useCamera(enabled: boolean) {
     }
     let stream: MediaStream | null = null;
     let cancelled = false;
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setState('blocked');
+      return;
+    }
     setState('starting');
     navigator.mediaDevices
       ?.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false })
@@ -212,7 +216,7 @@ export function ControlBar({
         onClick={onToggleHandControl}
         withSwitch
       />
-      <ToggleChip
+      {onToggleMic && <ToggleChip
         icon={
           live && micEnabled ? (
             <Mic className="h-5 w-5 text-marigold" aria-hidden />
@@ -223,8 +227,8 @@ export function ControlBar({
         label="Mic"
         on={live && micEnabled}
         onClick={() => onToggleMic?.()}
-        disabled={!live || !onToggleMic}
-      />
+        disabled={!live}
+      />}
       <ToggleChip
         icon={
           cameraOn ? (

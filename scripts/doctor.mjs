@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseEnv } from 'node:util';
 
 const projectRoot = process.cwd();
 const envPath = path.join(projectRoot, '.env.local');
@@ -23,16 +24,12 @@ if (!fs.existsSync(envExamplePath)) {
   fail('Missing env.local.example. Restore the tracked template before continuing.');
 }
 
-if (!fs.existsSync(envPath)) {
-  fail('Missing .env.local. Copy env.local.example to .env.local before running the app.');
+const local = fs.existsSync(envPath) ? parseEnv(fs.readFileSync(envPath, 'utf8')) : {};
+const keys = ['NEXT_PUBLIC_AGORA_APP_ID', 'NEXT_AGORA_APP_CERTIFICATE'];
+const missing = keys.filter(key => !(process.env[key] ?? local[key])?.trim());
+if (missing.length && process.argv.includes('--voice')) {
+  fail('Voice mode needs ' + missing.join(' and '));
 }
-
-const envContents = fs.readFileSync(envPath, 'utf8');
-for (const key of ['NEXT_PUBLIC_AGORA_APP_ID', 'NEXT_AGORA_APP_CERTIFICATE']) {
-  const matcher = new RegExp(`^${key}=.+$`, 'm');
-  if (!matcher.test(envContents)) {
-    fail(`.env.local is missing a value for ${key}`);
-  }
-}
-
-console.log('Doctor checks passed');
+console.log(missing.length
+  ? 'Practice mode ready. Live voice is disabled until both Agora values are set.'
+  : 'Voice configuration present. Live access has not been tested.');

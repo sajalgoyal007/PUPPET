@@ -111,7 +111,20 @@ sequenceDiagram
   Note over You,A: Talk over the Guru at any point:<br/>Agora's voice detection hears you and stops its speech
 ```
 
-## Getting started
+## Free practice stage
+
+Start with Node 22+ and pnpm 10. No API key, billing account or microphone is needed for this path.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open http://localhost:3000 and press **Start the Show**. Move the pointer across the stage or play **Mini story**, **Ghoomar dance** or **Royal greeting**. Choose EN or हिन्दी for scripted captions. Read aloud uses a matching local voice if the browser offers one. Choose **Learn with camera** to practise the seven hand exercises on HTTPS or localhost. Hand tracking downloads MediaPipe from jsDelivr and Google's model storage. Camera frames stay in the browser during practice.
+
+A missing or empty Agora setting selects practice automatically. With both settings configured, choose **Practice without AI** on the opening screen to avoid starting a voice session. The public practice build has no server API routes, account secrets, live AI conversations or vision uploads.
+
+## Optional live voice setup
 
 ### Prerequisites
 
@@ -123,13 +136,13 @@ sequenceDiagram
 ### Run it
 
 ```bash
-git clone https://github.com/anandwana001/kathputli-app.git
-cd kathputli-app
+git clone https://github.com/sajalgoyal007/PUPPET.git
+cd PUPPET
 pnpm install
-cp env.local.example .env.local
+test -e .env.local || cp env.local.example .env.local
 ```
 
-Fill in `.env.local` (see below), then:
+Fill in `.env.local` (see below). Run `pnpm run doctor --voice` to check for missing values. Restart the server after changes.
 
 ```bash
 pnpm dev
@@ -141,7 +154,7 @@ Open [http://localhost:3000](http://localhost:3000), press **Start the Show**, a
 
 ### Environment variables
 
-| Variable | Required | What it is |
+| Variable | Required for voice | What it is |
 |---|---|---|
 | `NEXT_PUBLIC_AGORA_APP_ID` | yes | Agora App ID |
 | `NEXT_AGORA_APP_CERTIFICATE` | yes | Agora App Certificate (server-side only) |

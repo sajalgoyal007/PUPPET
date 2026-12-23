@@ -39,13 +39,15 @@ export function useLesson({
   bus,
   active,
   coach,
+  initialMode = 'lesson',
 }: {
+  initialMode?: LessonMode;
   bus: RefObject<ShowBus>;
   /** Hands are being tracked and the Guru is in the channel. */
   active: boolean;
   coach?: (note: string) => void;
 }) {
-  const [mode, setMode] = useState<LessonMode>('lesson');
+  const [mode, setMode] = useState<LessonMode>(initialMode);
   const [stepIndex, setStepIndex] = useState(0);
   const [view, setView] = useState<StepState>(EMPTY);
   const detector = useRef<StepDetector>(LESSON_STEPS[0].detector());

@@ -1,5 +1,7 @@
 # 08 Security
 
+> The practice stage does not request a mic, upload images or fetch voice credentials. Only an explicit camera action requests video. Use a static practice export for public demos.
+
 > Security model, trust boundaries, secret handling, and safety controls for this quickstart.
 
 ## Trust Boundaries
