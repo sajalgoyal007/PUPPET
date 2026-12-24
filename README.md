@@ -34,6 +34,19 @@ The two Hindi templates use bundled narration. New lines use a matching local Hi
 
 Your editor draft autosaves separately from duets. Shared copies are temporary. Save a file or copy the new link before leaving a remix. If a messaging app cuts off a long link, send the file instead.
 
+## Take the show with you
+
+In [**पतंग और चाँद**](https://kalaverse-duets.vercel.app/#story=kite), choose **Export video** next to **Present**. Pick a layout, check the narration setting and choose **Create video**. Keep the tab open. Preview the result and select **Download MP4** or **Download WebM**.
+
+| Layout | Picture at 24 fps | Best for |
+| --- | --- | --- |
+| Vertical · 9:16 | 720 × 1280 with a close view of the puppets | Shorts and Reels |
+| Wide · 16:9 | 1280 × 720 with the full stage | Projectors and YouTube |
+
+The browser renders your scenes locally with the title, speaker and captions. Recorded Hindi lines can travel with the film. Custom dialogue appears as text because the device voice works only during live playback. Shortening a scene also shortens its audio.
+
+Export uses WebCodecs over HTTPS or localhost. It tries MP4 first, then WebM. If neither encoder is available, try current desktop Chrome or Edge. No camera, microphone, account or upload is needed. Save the editable story separately to change it later.
+
 ## Scan & Duet
 
 <a href="https://kalaverse-duets.vercel.app/#duet=raja"><img src="public/join-rani.png" width="172" align="right" alt="Scan to join Raja on stage as Rani"></a>
@@ -108,7 +121,7 @@ The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. Git
 
 | Command | Checks |
 | --- | --- |
-| `pnpm test` | Captions, voice selection, Hindi clips, duet files, invite decoding, story timing, file validation, music and prints |
+| `pnpm test` | Captions, voice selection, Hindi clips, duet files, invite decoding, story timing, video layouts, caption wrapping, file validation, music and prints |
 | `pnpm run verify` | Lint, types, tests, production build, exported assets and licences |
 | `pnpm start` | Preview the build at [127.0.0.1:3000](http://127.0.0.1:3000) |
 
@@ -116,6 +129,6 @@ The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. Git
 
 ## Project credits
 
-[**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s story editor, original kite story, sky scenes, duet recorder, QR invitations, guest sessions, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
+[**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s story editor, video export, original kite story, sky scenes, duet recorder, QR invitations, guest sessions, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
 
 [Presentation guide](docs/innovart.md) · [Contributing](CONTRIBUTING.md) · [Original licence](LICENSE) · [Additions](LICENSE.sajal) · [Font and software notices](https://kalaverse-duets.vercel.app/credits.txt)

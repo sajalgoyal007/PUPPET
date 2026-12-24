@@ -10,6 +10,10 @@ Display the [QR poster](https://kalaverse-duets.vercel.app/join-rani.png) and pa
 
 **Opening line** — “I’ve brought half a puppet show from Rajasthan. Can someone in the audience perform the other half?”
 
+## Prepare a backup film
+
+Open [पतंग और चाँद](https://kalaverse-duets.vercel.app/#story=kite) on the presentation laptop. Choose **Export video → Wide**, include Hindi narration and select **Create video**. Download and play the full 22-second film before the demo. Keep it ready for a projector or a poor connection. Use **Vertical** for a phone preview. Edited lines appear as captions in the file.
+
 ## Seven-minute demonstration
 
 | Time | Action | What to point out |

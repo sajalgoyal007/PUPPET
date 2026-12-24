@@ -121,7 +121,16 @@ function Kite({ x, y, scale, color }: { x:number; y:number; scale:number; color:
     </g>
   </g>;
 }
-export const StageBackdrop = memo(function StageBackdrop({ sunset, sky='Sunset' }: { sunset: number; sky?: Sky }) {
+export function FestivalKites() {
+  return <g>
+        <Kite x={212} y={198} scale={.62} color="#136390"/>
+        <Kite x={505} y={130} scale={.87} color="#ef4033"/>
+        <Kite x={777} y={157} scale={.68} color="#fb981e"/>
+  </g>;
+}
+export const StageBackdrop = memo(function StageBackdrop({ sunset, sky='Sunset', still=false }: {
+  sunset: number; sky?: Sky; still?: boolean;
+}) {
   const night = sky === 'Moonlight';
   const day = sky === 'Kites';
   return (
@@ -145,9 +154,7 @@ export const StageBackdrop = memo(function StageBackdrop({ sunset, sky='Sunset' 
         <path d="M498 110a28 28 0 0 0 17 52a32 32 0 0 1-17-52" fill="#f1c698"/>
       </g> : day ? <g>
         <path d="M100 156 Q161 115 224 156T380 156 M608 209 Q730 157 847 209" fill="#fff0bd" opacity=".35"/>
-        <Kite x={212} y={198} scale={.62} color="#136390"/>
-        <Kite x={505} y={130} scale={.87} color="#ef4033"/>
-        <Kite x={777} y={157} scale={.68} color="#fb981e"/>
+        {!still && <FestivalKites/>}
       </g> : <g style={{ transform: `translateY(${sunset * 70}px)`, transition: 'transform 4s ease' }}>
         <circle cx={500} cy={250} r={150} fill="#f6c453" opacity={0.18} />
         <circle cx={500} cy={250} r={118} fill="#f6c453" opacity={0.28} />

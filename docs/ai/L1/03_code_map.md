@@ -4,3 +4,5 @@ components/kathputli/Studio.tsx owns the recorder UI and exports. useDuet.ts han
 ShareDuet.tsx owns QR posters, copy and invite dialogs. lib/show/invite.ts encodes and validates shared motion.
 
 StoryCreator.tsx owns scene edits and local drafts. useStoryPlayer.ts schedules captions, actions and narration. lib/show/story.ts defines templates, timing and validation. StageScene.tsx renders sky layers.
+
+VideoExport.tsx owns the dialog, cancellation and preview URL. lib/video/plan.ts maps cues and wraps text, paint.tsx draws frames, and encode.ts selects codecs and mixes clips. lib/show/motion.ts shares poses with the live stage.

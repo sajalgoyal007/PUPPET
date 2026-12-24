@@ -20,7 +20,9 @@ for (const asset of assets) {
   assert(f.isFile() && f.size, 'Missing asset: '+asset);
 }
 const credits = await readFile(join(root,'credits.txt'), 'utf8');
-for (const file of ['LICENSE', 'LICENSE.sajal', 'node_modules/qrcode.react/LICENSE', 'node_modules/@fontsource-variable/baloo-2/LICENSE',
+for (const file of ['LICENSE', 'LICENSE.sajal', 'node_modules/mediabunny/LICENSE',
+  'node_modules/@mediabunny/aac-encoder/LICENSE', 'node_modules/@mediabunny/aac-encoder/licenses/ffmpeg/COPYING.LGPLv2.1',
+  'node_modules/qrcode.react/LICENSE', 'node_modules/@fontsource-variable/baloo-2/LICENSE',
   'node_modules/@fontsource/rozha-one/LICENSE', 'node_modules/@fontsource/yatra-one/LICENSE']) {
   assert(credits.includes((await readFile(file, 'utf8')).trim()), 'Missing attribution for '+file);
 }

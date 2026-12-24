@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy, Download, FolderOpen, Link2, Maximize2, Play, Plus, Square, Trash2, Undo2, Volume2, VolumeX } from 'lucide-react';
 import { blank, maxScenes, maxStoryBytes, moves, parseStory, readStoryHash, saveStory, skies, speakers, storyHash, templates, type Scene, type Story } from '@/lib/show/story';
+import { VideoExport } from './VideoExport';
 import { Stage } from './stage/Stage';
 import { scriptLanguage, useStoryPlayer } from './useStoryPlayer';
 
@@ -123,11 +124,14 @@ export function StoryCreator({entry}: {entry:string}) {
     <section ref={stage} className="workbench" aria-label="Story stage">
       <div className="line-title">
         <h2 dir="auto">{title}</h2>
-        <button className="present" disabled={locked} onClick={()=>{
-          screen.current?.showModal();
-          setPresenting(true);
-          play(false);
-        }}><Maximize2 size={15}/>Present</button>
+        <div className="film-actions">
+          <VideoExport story={story} disabled={locked} sound={player.sound}/>
+          <button className="present" disabled={locked} onClick={()=>{
+            screen.current?.showModal();
+            setPresenting(true);
+            play(false);
+          }}><Maximize2 size={15}/>Present</button>
+        </div>
       </div>
       {!presenting && performanceView}
       <dialog className="performance-screen" aria-label="Story presentation" ref={screen}

@@ -127,3 +127,41 @@
   .screen-content .dialogue { min-height:0; font-size:15px; margin:5px 0; padding:6px; }
   .screen-content .line-title { margin-bottom:5px; }
 }
+
+.film-actions {
+  display:flex; gap:8px; flex-shrink:0;
+  font:500 16px var(--font-sans),sans-serif;
+  color:var(--cream);
+}
+.creator button.export-trigger { color:#8bf0d7; border-color:#6cccbb91; font-size:15px; }
+.kv dialog.video-export {
+  width:min(94vw,460px); max-height:94dvh; text-align:center;
+  background:linear-gradient(160deg,#571c35,#280e20 70%);
+  border:1px solid #e8aa67; padding:25px;
+}
+.creator .video-export .close-video { position:absolute; top:12px; right:12px; padding:6px; min-height:30px; }
+.video-export small { font:600 10px system-ui; letter-spacing:.12em; color:var(--gold); }
+.kv .video-export h2 { margin-top:5px; font:30px/1.25 var(--font-display); color:var(--gold); }
+.kv .video-export p { color:var(--muted); margin:12px 0; font-size:15px; line-height:1.4; }
+.kv .video-export .film-title { overflow-wrap:anywhere; font-size:19px; margin-top:5px; color:var(--cream); }
+.film-sizes { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.film-sizes button { flex-direction:column; padding:16px 4px; }
+.film-sizes span { font-size:13px; color:var(--muted); }
+.film-sizes button[aria-pressed=true] { background:#743047; color:var(--gold); }
+.video-export label { display:flex; align-items:center; gap:9px; text-align:left; margin-top:18px; line-height:1.2; }
+.video-export input { width:18px; height:18px; flex-shrink:0; accent-color:var(--gold); }
+.video-export video { margin:auto; max-height:46dvh; width:100%; background:#190715; border-radius:10px; }
+.kv .video-export a.download-film,.video-export button.gold {
+  display:flex; align-items:center; justify-content:center; gap:7px; background:var(--gold); color:#351023;
+  border-radius:10px; padding:10px; width:100%; font-weight:700; text-decoration:none; margin:12px 0 0;
+}
+.kv .video-export a.download-film { margin-bottom:10px; }
+.kv .video-export p[role=alert] { color:#ffaf90; }
+.video-export progress { margin-top:28px; height:9px; }
+@media(max-width:600px) {
+  .creator .workbench>.line-title { flex-wrap:wrap; }
+  .creator .workbench>.line-title h2 { width:100%; }
+  .film-actions { width:100%; }
+  .film-actions>button { flex:1; }
+  .kv dialog.video-export { padding:25px 14px 16px; }
+}
