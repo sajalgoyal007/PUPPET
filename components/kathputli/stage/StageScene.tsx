@@ -1,3 +1,4 @@
+import type { Sky } from '@/lib/show/story';
 import { memo } from 'react';
 
 // Static and slow-moving paper layers of the puppet theatre, back to front.
@@ -104,31 +105,61 @@ function Drape({ side, closed }: { side: 'left' | 'right'; closed: boolean }) {
   );
 }
 
-export const StageBackdrop = memo(function StageBackdrop({ sunset }: { sunset: number }) {
+function Kite({ x, y, scale, color }: { x:number; y:number; scale:number; color:string }) {
+  return <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    <g className="flying-kite">
+      <path d="M0 0 Q-8 124 -114 224" fill="none" stroke="#fff4d2" strokeWidth="1.4"/>
+      <path d="M0 0 Q5 36 -10 52 T-6 109" stroke="#682634" strokeWidth="2" fill="none"/>
+      {[0,1,2].map(i=><path key={i} transform={`translate(${[-3,-14,-9][i]} ${46+i*25}) rotate(${i%2?-12:18})`}
+        d="M-10 -6 10 6 10 -6 -10 6Z" fill={i%2?color:'#ffe38b'}/>)}
+      <g transform="rotate(15)">
+        <path d="M0 -47 40 -5 0 40 -40 -5Z" fill={color} stroke="#ffe3a7" strokeWidth="2"/>
+        <path d="M0 -46 V40 L-40 -5Z" fill="#3a0e31" opacity=".22"/>
+        <path d="M-39 -5 Q0 -34 39 -5 M0 -46V39" stroke="#ffe997" strokeWidth="2" fill="none"/>
+        <path d="M0 -13 12 0 0 13 -12 0Z" fill="#ffe78a"/>
+      </g>
+    </g>
+  </g>;
+}
+export const StageBackdrop = memo(function StageBackdrop({ sunset, sky='Sunset' }: { sunset: number; sky?: Sky }) {
+  const night = sky === 'Moonlight';
+  const day = sky === 'Kites';
   return (
     <g>
       <defs>
         <linearGradient id="dusk-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4a0f24" />
-          <stop offset="0.35" stopColor="#8a1f2c" />
-          <stop offset="0.65" stopColor="#d9662b" />
+          <stop offset="0" stopColor={night?'#120f40':day?'#146374':'#4a0f24'} />
+          <stop offset="0.35" stopColor={night?'#30326a':day?'#4cb7b1':'#8a1f2c'} />
+          <stop offset="0.65" stopColor={night?'#7a4b85':day?'#ffd681':'#d9662b'} />
           <stop offset="0.85" stopColor="#f2a93b" />
         </linearGradient>
       </defs>
       <rect width={1000} height={560} fill="url(#dusk-sky)" />
-
-      <g style={{ transform: `translateY(${sunset * 70}px)`, transition: 'transform 4s ease' }}>
+      {night ? <g>
+        {Array.from({length:51},(_,i)=><path key={i}
+          d="M0 -4 1 -1 4 0 1 1 0 4 -1 1 -4 0 -1 -1Z" fill="#ffe8c1"
+          transform={`translate(${95+(i*177+i*i*7)%811} ${68+(i*93+i*i*19)%217}) scale(${.4+i%4*.25})`}/>)}
+        <circle cx={513} cy={135} r={83} fill="#fff3cd" opacity=".08"/>
+        <circle cx={513} cy={135} r={64} fill="#fff3cd" opacity=".14"/>
+        <circle cx={513} cy={135} r={44} fill="#fff3cd"/>
+        <path d="M498 110a28 28 0 0 0 17 52a32 32 0 0 1-17-52" fill="#f1c698"/>
+      </g> : day ? <g>
+        <path d="M100 156 Q161 115 224 156T380 156 M608 209 Q730 157 847 209" fill="#fff0bd" opacity=".35"/>
+        <Kite x={212} y={198} scale={.62} color="#136390"/>
+        <Kite x={505} y={130} scale={.87} color="#ef4033"/>
+        <Kite x={777} y={157} scale={.68} color="#fb981e"/>
+      </g> : <g style={{ transform: `translateY(${sunset * 70}px)`, transition: 'transform 4s ease' }}>
         <circle cx={500} cy={250} r={150} fill="#f6c453" opacity={0.18} />
         <circle cx={500} cy={250} r={118} fill="#f6c453" opacity={0.28} />
         <circle cx={500} cy={250} r={92} fill="#f7b733" filter="url(#paper-edge)" />
-      </g>
+      </g>}
 
-      <path d="M0 330 Q180 268 360 318 T720 300 T1000 320 V560 H0Z" fill="#c56a2d" filter="url(#paper-edge)" />
+      <path d="M0 330 Q180 268 360 318 T720 300 T1000 320 V560 H0Z" fill={night ? "#614579" : "#c56a2d"} filter="url(#paper-edge)" />
       <Fort />
       <Caravan y={300} scale={0.55} duration={70} delay={-20} fill="#6e2418" />
-      <path d="M0 378 Q220 330 470 372 T1000 360 V560 H0Z" fill="#a8461f" filter="url(#paper-edge)" />
+      <path d="M0 378 Q220 330 470 372 T1000 360 V560 H0Z" fill={night ? "#4c335b" : "#a8461f"} filter="url(#paper-edge)" />
       <Caravan y={350} scale={0.75} duration={55} delay={-45} fill="#5a1a12" />
-      <path d="M0 420 Q260 384 540 418 T1000 408 V560 H0Z" fill="#8c3318" filter="url(#paper-edge)" />
+      <path d="M0 420 Q260 384 540 418 T1000 408 V560 H0Z" fill={night ? "#312349" : "#8c3318"} filter="url(#paper-edge)" />
     </g>
   );
 });

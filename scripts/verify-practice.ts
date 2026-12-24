@@ -1,3 +1,4 @@
+import { recordedLine, templates } from '../lib/show/story';
 import { readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { LESSON_STEPS } from '../lib/show/lesson';
@@ -30,6 +31,7 @@ for (const show of PERFORMANCES) assert(hindiTitles[show.id]);
 console.log('Hindi voice locale, device priority and caption fallback checks passed.');
 
 const clips = [
+  ...templates.kite.scenes.map(scene => recordedLine(scene.line)!),
   hindiClip(null, 0, null),
   ...hindiSteps.map((_, step) => hindiClip(null, 0, step)),
   ...PERFORMANCES.flatMap(show => show.beats.map((_, beat) => hindiClip(show.id, beat, null))),

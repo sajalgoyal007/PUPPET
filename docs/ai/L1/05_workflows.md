@@ -5,3 +5,5 @@ Run `pnpm test` for bilingual cues, MP3 coverage, voice selection, the duet engi
 Vercel builds the production branch `main` and publishes `out/` using `vercel.json`. Show the production alias in the README after checking that it is publicly accessible. The deployment needs no secrets. Test a full playback, a new take, a file handoff and the optional camera separately.
 
 Run scripts/verify-invite.ts via pnpm test. Check a solo invite, guest recording, reply, damaged link and draft recovery. Scan a downloaded poster as well as the screen.
+
+Run scripts/verify-story.ts through pnpm test. Try #create and #story=kite. Verify changing a scene, opening a saved file, playing through all four voice cues, Escape from Present and restoring a personal draft after a remix.

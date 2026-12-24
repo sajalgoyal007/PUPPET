@@ -12,7 +12,8 @@ import { narration, type Language } from '@/lib/show/narration';
 import { PracticeGuide } from './PracticeGuide';
 import { PaperDefs } from './paper/Paper';
 import { SelfView, StringGuide, useCamera } from './ShowControls';
-import { SiteHeader } from './SiteChrome';
+import { StoryCreator } from './StoryCreator';
+import { SiteHeader, type Workspace } from './SiteChrome';
 import { Stage } from './stage/Stage';
 import { LessonCard } from './LessonCard';
 import { useHandTracking } from './useHandTracking';
@@ -24,7 +25,9 @@ import { Artwork, Mixer } from './Studio';
 import { roles } from '@/lib/show/duet';
 
 export function ShowExperience() {
-  const [studio, setStudio] = useState(true);
+  const [workspace, setWorkspace] = useState<Workspace>('duet');
+  const [entry, setEntry] = useState('');
+  const studio = workspace==='duet';
   const [language, setLanguage] = useState<Language>('en');
   const [sound, setSound] = useState(false);
   const [beat, setBeat] = useState(0);
@@ -76,7 +79,7 @@ export function ShowExperience() {
 
 
   const lessonActive = cameraOn && camera.state === 'on' && tracker.status === 'ready';
-  const lesson = useLesson({ bus, active: lessonActive && !studio, initialMode: 'free' });
+  const lesson = useLesson({ bus, active: lessonActive && workspace==='theatre', initialMode: 'free' });
   const lessonFocus = useMemo(() => lesson.mode === 'lesson' ? lesson.step.focus : [], [lesson.mode,lesson.step]);
   useEffect(() => {
     lessonRef.current = { mode: lesson.mode, onGesture: lesson.onGesture };
@@ -122,8 +125,31 @@ export function ShowExperience() {
     };
   }, [stopPerformance]);
 
+  const skip = lesson.skip;
+  const switchWorkspace = useCallback((next: Workspace, shared = '') => {
+    stopPerformance();
+    skip();
+    setToast('');
+    if (next==='create') setCameraOn(false);
+    setEntry(shared);
+    setWorkspace(next);
+  }, [stopPerformance, skip]);
+
+  useEffect(() => {
+    function navigate() {
+      const hash = location.hash;
+      if (hash === '#create' || hash.startsWith('#story=')) {
+        if (bus.current.mix) return;
+        switchWorkspace('create', hash === '#create' ? '' : hash);
+      } else if (!hash || hash.startsWith('#duet=')) switchWorkspace('duet');
+    }
+    navigate();
+    window.addEventListener('hashchange', navigate);
+    return () => window.removeEventListener('hashchange', navigate);
+  }, [switchWorkspace]);
+
   function playHindiStory() {
-    setStudio(false);
+    setWorkspace('theatre');
     setLanguage('hi');
     setSound(true);
     setToast('');
@@ -136,14 +162,15 @@ export function ShowExperience() {
   const countdown = duet.time < 0 ? 'Ready · '+Math.ceil(-duet.time/1000) : '';
   return <div className="kp-page kv min-h-dvh">
     <PaperDefs />
-    <SiteHeader studio={studio} camera={cameraOn} toggle={()=>setCameraOn(!cameraOn)}
+    <SiteHeader workspace={workspace} camera={cameraOn} toggle={()=>setCameraOn(!cameraOn)}
       busy={duet.busy} switchMode={v => {
-        if (v === studio) return;
-        stopPerformance(); lesson.skip(); setStudio(v); setToast('');
+        if (v === workspace) return;
+        history.replaceState(history.state,'',location.pathname + location.search + (v==='create' ? '#create' : ''));
+        switchWorkspace(v);
       }}/>
     <div className="kp-scallop"/>
     <InviteReceiver studio={duet} available={studio && !duet.busy}/>
-    <main className="studio-grid">
+    {workspace==='create' ? <StoryCreator key={entry} entry={entry}/> : <main className="studio-grid">
       <section className="workbench" aria-label="Puppet stage">
         <div className="line-title"><h2>{studio ? 'Kathputli duet' : 'Story theatre'}</h2>
           {studio || (!activePerf && step === null)
@@ -174,6 +201,6 @@ export function ShowExperience() {
           waiting={step!==null && !lessonActive ? waiting : null}/>
         <div className="strings"><StringGuide bus={bus} live={lessonActive}/></div>
       </aside>}
-    </main>
+    </main>}
   </div>;
 }

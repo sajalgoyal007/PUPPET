@@ -7,7 +7,7 @@
 
 [![Raja and Rani on a sunset stage beside the gold and coral motion print of their duet](public/kalaverse.jpg)](https://kalaverse-duets.vercel.app/)
 
-### [Open the studio](https://kalaverse-duets.vercel.app/) &nbsp; · &nbsp; [हिन्दी ऑडियो · Preview](https://kalaverse-duets.vercel.app/hi/welcome.mp3) &nbsp; · &nbsp; [Join as Rani](https://kalaverse-duets.vercel.app/#duet=raja)
+### [Open the studio](https://kalaverse-duets.vercel.app/) &nbsp; · &nbsp; [Story Creator](https://kalaverse-duets.vercel.app/#create) &nbsp; · &nbsp; [Join as Rani](https://kalaverse-duets.vercel.app/#duet=raja)
 
 [![Build and tests](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml)
 [![MIT licence](https://img.shields.io/badge/License-MIT-16746c)](LICENSE)
@@ -18,6 +18,21 @@
 **KalaVerse is a two-person puppet theatre inspired by Rajasthan’s kathputli tradition.** Record Raja’s part today. Send it to a friend and let them answer as Rani tomorrow. When the two puppets dance, the same gestures play a melody and draw a print you can keep.
 
 All you need is a browser. Use touch, a mouse or four keys. The camera is optional.
+
+## Story Creator
+
+[**Watch पतंग और चाँद**](https://kalaverse-duets.vercel.app/#story=kite) · [**Open your draft**](https://kalaverse-duets.vercel.app/#create) · [**Remix रानी का खोया नीलम**](https://kalaverse-duets.vercel.app/#story=jewel)
+
+A red kite disappears above the fort. When Rani pulls the string, the moon comes home. Choose **Present** to watch the 22-second Hindi story without the editing panel.
+
+1. Start with a template or **New blank story**. Give your story a title and write a line for the narrator, Raja or Rani. Leave the line empty for a silent scene.
+2. Pick a move for each puppet and choose **Kites**, **Sunset** or **Moonlight**. Set the scene to 2–12 seconds. Preview it to check the timing.
+3. Add, duplicate or rearrange up to eight scenes. Choose **Play story** to review them or **Present** to perform. Press Escape to return to the editor.
+4. **Copy story link** includes the title, dialogue and stage directions. Anyone with it can read and remix the story. **Save story** downloads an editable JSON file. Use **Open story** to restore it.
+
+The two Hindi templates use bundled narration. New lines use a matching local Hindi or English voice when available. Captions always work. A scene change ends the previous line, so allow time for longer dialogue.
+
+Your editor draft autosaves separately from duets. Shared copies are temporary. Save a file or copy the new link before leaving a remix. If a messaging app cuts off a long link, send the file instead.
 
 ## Scan & Duet
 
@@ -45,7 +60,7 @@ For a fresh invitation, choose **Share → Raja only** or **Rani only**. The oth
 | Ghoomar dance | 22 s | [ढोल की पहली थाप पर…](https://kalaverse-duets.vercel.app/hi/ghoomar-1.mp3) |
 | Royal greeting | 12 s | [देखिए, महल से राजा और रानी आ रहे हैं।](https://kalaverse-duets.vercel.app/hi/greeting-1.mp3) |
 
-The guide includes **18 Hindi audio clips** covering the welcome, ten story cues and seven hand exercises. Hindi works without installing a voice. Switch captions between हिन्दी and English, repeat a line, mute it or adjust the pace. English narration and additional voices depend on your browser.
+KalaVerse includes **22 Hindi audio clips** covering the welcome, ten theatre cues, seven hand exercises and the four kite scenes. Hindi works without installing a voice. Switch captions between हिन्दी and English, repeat a line, mute it or adjust the pace. English narration and additional voices depend on your browser.
 
 ## Make an eight-second duet
 
@@ -93,7 +108,7 @@ The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. Git
 
 | Command | Checks |
 | --- | --- |
-| `pnpm test` | Captions, voice selection, Hindi clips, duet files, invite decoding, music and prints |
+| `pnpm test` | Captions, voice selection, Hindi clips, duet files, invite decoding, story timing, file validation, music and prints |
 | `pnpm run verify` | Lint, types, tests, production build, exported assets and licences |
 | `pnpm start` | Preview the build at [127.0.0.1:3000](http://127.0.0.1:3000) |
 
@@ -101,6 +116,6 @@ The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. Git
 
 ## Project credits
 
-[**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s duet recorder, QR invitations, guest sessions, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
+[**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s story editor, original kite story, sky scenes, duet recorder, QR invitations, guest sessions, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
 
 [Presentation guide](docs/innovart.md) · [Contributing](CONTRIBUTING.md) · [Original licence](LICENSE) · [Additions](LICENSE.sajal) · [Font and software notices](https://kalaverse-duets.vercel.app/credits.txt)

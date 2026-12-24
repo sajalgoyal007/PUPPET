@@ -2,7 +2,7 @@
 
 ## Abstract
 
-How do two people make a puppet show together if they cannot meet or share a camera? KalaVerse lets a performer move a digital kathputli with their hands, a pointer or four keys. A second performer can answer the first in an eight-second duet, even on a different day. Their movements become a two-part melody and a radial print. A QR invitation carries the choreography between devices. Each guest can reply without an account, camera or file transfer. This prototype explores a new way for a classroom to create, exchange and reinterpret a performance inspired by Rajasthan’s string puppetry.
+How do two people make a puppet show together if they cannot meet or share a camera? KalaVerse lets a performer move a digital kathputli with their hands, a pointer or four keys. A second performer can answer the first in an eight-second duet, even on a different day. Their movements become a two-part melody and a radial print. Story Creator lets the pair write dialogue, direct the puppets and stage a scene from daylight to moonrise. A QR invitation carries the choreography between devices. Each guest can reply without an account, camera or file transfer. This prototype explores a new way for a classroom to create, exchange and reinterpret a performance inspired by Rajasthan’s string puppetry.
 
 ## Open with a live invitation
 
@@ -15,7 +15,7 @@ Display the [QR poster](https://kalaverse-duets.vercel.app/join-rani.png) and pa
 | Time | Action | What to point out |
 | --- | --- | --- |
 | 0–1 min | Play Echoes of the Thar. | Watch the gold and coral tracks and the needle on the print. |
-| 1–2 min | Select **हिन्दी में सुनें** for the lost jewel, then show a hand exercise in Story Theatre. If camera access fails, move the pointer across each half of the stage. | Explain the interpretation of strings and credit the original theatre. |
+| 1–2 min | Open [पतंग और चाँद](https://kalaverse-duets.vercel.app/#story=kite), choose **Present**, then exit and change the final puppet move. Preview the scene. | Explain the interpretation of strings and credit the original theatre. |
 | 2–3 min | Start a new piece. Record Raja, raising both arms on the first four beats and then bowing. | A viewer can participate with four keys and no camera. |
 | 3–4 min | Choose **Share → Raja only**. Have a participant scan the code and record Rani. | The first performance stays intact during the reply. |
 | 4–5 min | Open the reply from **Share → Both parts**. Replay, then redo Rani with higher arms. | Compare the melody and the coral shape against the unchanged gold part. |
@@ -24,7 +24,7 @@ Display the [QR poster](https://kalaverse-duets.vercel.app/join-rani.png) and pa
 
 ## Prior work disclosure for the submission
 
-We adapted the stage, characters, tracking, gestures, lesson detectors and three preset shows from [the MIT-licensed starting project](https://github.com/sajalgoyal007/PUPPET/tree/354939c). Our practice build added bilingual captions and device narration. KalaVerse includes 18 AI-generated Hindi clips edited to match the scripted scenes and exercises. Our new work is a two-track puppet recorder, compact QR invitations, guest replies, movement-driven music and MIDI export, a time-synchronized motion print and SVG export, and the Duet Studio interface. The example choreography is original to KalaVerse. This is a digital interpretation. It has not yet been validated by traditional performers.
+We adapted the stage, characters, tracking, gestures, lesson detectors and three preset shows from [the MIT-licensed starting project](https://github.com/sajalgoyal007/PUPPET/tree/354939c). Our practice build added bilingual captions and device narration. KalaVerse includes 22 AI-generated Hindi clips edited to match the scripted scenes and exercises. We created Story Creator, the kite script, three backdrop choices using the adapted fort, timed direction for both characters, shareable scripts and a presentation mode. Our other work includes a two-track puppet recorder, compact QR invitations, guest replies, movement-driven music and MIDI export, a time-synchronized motion print and SVG export, and the Duet Studio interface. The example choreography is original to KalaVerse. This is a digital interpretation. It has not yet been validated by traditional performers.
 
 ## Before presenting
 

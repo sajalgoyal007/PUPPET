@@ -12,7 +12,7 @@
     "start": "node scripts/serve.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx scripts/verify-practice.ts && node --import tsx scripts/verify-duet.ts && node --import tsx scripts/verify-invite.ts",
+    "test": "node --import tsx scripts/verify-practice.ts && node --import tsx scripts/verify-duet.ts && node --import tsx scripts/verify-invite.ts && node --import tsx scripts/verify-story.ts",
     "verify": "pnpm run lint && pnpm run typecheck && pnpm test && pnpm run build && pnpm run check:export",
     "check:export": "node scripts/check-export.mjs"
   },

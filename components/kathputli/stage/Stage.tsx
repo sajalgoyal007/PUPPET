@@ -8,7 +8,10 @@ import { Puppet } from '../puppets/Puppet';
 import { usePuppetPoses, type StagePointer } from '../puppets/usePuppetPoses';
 import { StageBackdrop, StageFront } from './StageScene';
 
+import type { Sky } from '@/lib/show/story';
+
 type StageProps = {
+  sky?: Sky;
   live: boolean;
   curtainsOpen: boolean;
   energy: number;
@@ -41,6 +44,7 @@ export function Stage({
   curtainsOpen,
   energy,
   sunset,
+  sky,
   label = 'Live stage',
   bus,
   focus,
@@ -53,7 +57,7 @@ export function Stage({
     jewel,
   } = usePuppetPoses({
     energy: curtainsOpen ? energy : 0.4,
-    pointer: curtainsOpen ? pointer : null,
+    pointer: curtainsOpen && !sky ? pointer : null,
     bus,
   });
 
@@ -65,11 +69,11 @@ export function Stage({
   return (
     <div
       className="relative w-full overflow-hidden rounded-[22px] shadow-[0_3px_0_rgba(20,3,8,0.7),0_18px_30px_rgba(20,3,8,0.5)] ring-2 ring-marigold/70"
-      style={{ touchAction: live ? 'none' : 'auto' }}
-      onPointerDown={handlePointerMove}
+      style={{ touchAction: live && !sky ? 'none' : 'auto' }}
+      onPointerDown={sky ? undefined : handlePointerMove}
       onPointerCancel={() => setPointer(null)}
       onPointerUp={e => { if (e.pointerType === 'touch') setPointer(null); }}
-      onPointerMove={handlePointerMove}
+      onPointerMove={sky ? undefined : handlePointerMove}
       onPointerLeave={() => setPointer(null)}
     >
       <svg
@@ -77,9 +81,9 @@ export function Stage({
         preserveAspectRatio="xMidYMid slice"
         className="block aspect-[1000/560] h-auto w-full"
         role="img"
-        aria-label="Puppet theatre stage with the Raja and Rani kathputli puppets in front of a desert fort at dusk"
+        aria-label={`Raja and Rani at the desert fort · ${sky ?? 'Sunset'}`}
       >
-        <StageBackdrop sunset={sunset} />
+        <StageBackdrop sunset={sunset} sky={sky} />
         <Puppet kind="raja" pose={raja} focus={focus} />
         <Puppet kind="rani" pose={rani} focus={focus} />
         {jewel && <Jewel at={handPoints(jewel.holder === 0 ? raja : rani)[jewel.hand]} />}

@@ -3,6 +3,7 @@ import '@fontsource-variable/baloo-2';
 import '@fontsource/rozha-one';
 import '@fontsource/yatra-one';
 import './globals.css';
+import './creator.css';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -10,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 const title = 'KalaVerse · Kathputli Duet Studio';
-const description = 'Make an eight-second puppet duet inspired by Rajasthan. Turn the same gestures into music and a printable pattern.';
+const description = 'Write a puppet story, direct Raja and Rani, or record a duet inspired by Rajasthan. Share a performance from your browser.';
 const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const image = host
   ? `https://${host}/kalaverse.jpg`
