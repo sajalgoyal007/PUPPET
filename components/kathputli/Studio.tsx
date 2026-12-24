@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Circle, Download, FileMusic, FolderOpen, Pause, Play, RotateCcw, Undo2, Volume2, VolumeX } from 'lucide-react';
 import { MS, level, roles, starter, maxBytes, parsePiece, midi, serialize, type Role } from '@/lib/show/duet';
 import { printSVG, rosette } from '@/lib/show/print';
+import { ShareDuet } from './ShareDuet';
 import type { Studio } from './useDuet';
 
 const moves = ['wave', 'bow', 'jump', 'twirl'] as const;
@@ -53,13 +54,14 @@ export function Mixer({ studio: s }: { studio: Studio }) {
         <button className="gold" disabled={!s.hasTrack} onClick={() => s.start(false)}><Play fill="currentColor" size={15}/>Play duet</button>
         <button className="hot" onClick={() => s.start(true)}><Circle fill="currentColor" size={12}/>Record {roles[role]}</button>
       </>}
+      <ShareDuet studio={s}/>
       <span className="clock">{time<0 ? 'In '+Math.ceil(-time/1000) : (time/1000).toFixed(1)+' / 8s'}</span>
       <button className="square" disabled={busy} aria-label="Music" title="Music" aria-pressed={s.sound}
         onClick={() => s.setSound(!s.sound)}>{s.sound ? <Volume2 size={18}/> : <VolumeX size={18}/>}</button>
       <button className="square" disabled={!s.previous || busy} title="Undo or redo last take" aria-label="Undo or redo"
         onClick={() => s.previous && s.update(s.previous, 'Swapped with the previous version.')}><Undo2 size={18}/></button>
     </div>
-    <p className="feedback" role="status">{s.notice || (mode==='record' ? 'Move across the stage or tap a move. The other part plays along.' : mode==='play' ? 'Arm height sets the notes. Sideways movement changes their volume.' : 'Pick a puppet, press Record, then drag anywhere on stage or tap a move.')}</p>
+    <p className="feedback" role="status">{s.notice || (s.guest && mode==='idle' && piece.tracks.every(Boolean) ? 'Your duet is ready. Press Share to send both parts back.' : mode==='record' ? 'Move across the stage or tap a move. The other part plays along.' : mode==='play' ? 'Arm height sets the notes. Sideways movement changes their volume.' : 'Pick a puppet, press Record, then drag anywhere on stage or tap a move.')}</p>
   </section>;
 }
 
@@ -103,11 +105,11 @@ export function Artwork({ studio: s }: { studio: Studio }) {
         finally { setLoading(false); }
       }}/>
     </div>
-    <p>Send the duet file to a friend. They can open it and play the other part.</p>
+    <p>Choose <strong>Share</strong> for a QR or link. Save a file for full motion detail.</p>
     <div className="resets">
       <button disabled={busy} onClick={() => s.update({title:'', tracks:[null,null]},'Ready for your first take. Choose Raja or Rani.')}>New piece</button>
       <button disabled={busy} onClick={() => s.update(starter,'Example restored. Play it or replace either part.')}><RotateCcw size={13}/>Load example</button>
     </div>
-    <small>{s.volatile ? 'Storage unavailable. Save a file before leaving.' : 'Autosaved in this browser · No video stored'}</small>
+    <small>{s.guest ? 'Guest session · Save a copy before leaving' : s.volatile ? 'Storage unavailable. Save a file before leaving.' : 'Autosaved in this browser · No video stored'}</small>
   </aside>;
 }

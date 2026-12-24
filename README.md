@@ -7,7 +7,7 @@
 
 [![Raja and Rani on a sunset stage beside the gold and coral motion print of their duet](public/kalaverse.jpg)](https://kalaverse-duets.vercel.app/)
 
-### [Open the studio](https://kalaverse-duets.vercel.app/) &nbsp; · &nbsp; [हिन्दी ऑडियो · Preview](https://kalaverse-duets.vercel.app/hi/welcome.mp3) &nbsp; · &nbsp; [Download Raja’s solo](https://kalaverse-duets.vercel.app/raja-solo.json)
+### [Open the studio](https://kalaverse-duets.vercel.app/) &nbsp; · &nbsp; [हिन्दी ऑडियो · Preview](https://kalaverse-duets.vercel.app/hi/welcome.mp3) &nbsp; · &nbsp; [Join as Rani](https://kalaverse-duets.vercel.app/#duet=raja)
 
 [![Build and tests](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sajalgoyal007/PUPPET/actions/workflows/ci.yml)
 [![MIT licence](https://img.shields.io/badge/License-MIT-16746c)](LICENSE)
@@ -18,6 +18,22 @@
 **KalaVerse is a two-person puppet theatre inspired by Rajasthan’s kathputli tradition.** Record Raja’s part today. Send it to a friend and let them answer as Rani tomorrow. When the two puppets dance, the same gestures play a melody and draw a print you can keep.
 
 All you need is a browser. Use touch, a mouse or four keys. The camera is optional.
+
+## Scan & Duet
+
+<a href="https://kalaverse-duets.vercel.app/#duet=raja"><img src="public/join-rani.png" width="172" align="right" alt="Scan to join Raja on stage as Rani"></a>
+
+**[Take the second part](https://kalaverse-duets.vercel.app/#duet=raja)** or scan this invitation on your phone.
+
+1. Tap **Play Raja · 8s**. Watch for the moment Raja bows.
+2. Tap **Record Rani**. After the countdown, drag on the stage or tap **Twirl** to answer him.
+3. Play your duet. Choose **Share → Both parts → Copy link** to send your reply.
+
+For a fresh invitation, choose **Share → Raja only** or **Rani only**. The other part opens for your partner. Use **QR poster** to display the invitation in a classroom or [open the demo poster](https://kalaverse-duets.vercel.app/join-rani.png).
+
+<br clear="right">
+
+> Guest edits are temporary. Save or share before you leave. The link contains the title and a compact version of the movements. Anyone with it can remix them. Use JSON for a full-detail copy.
 
 ## Story Theatre
 
@@ -77,7 +93,7 @@ The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. Git
 
 | Command | Checks |
 | --- | --- |
-| `pnpm test` | Captions, voice selection, Hindi clips, duet files, music and prints |
+| `pnpm test` | Captions, voice selection, Hindi clips, duet files, invite decoding, music and prints |
 | `pnpm run verify` | Lint, types, tests, production build, exported assets and licences |
 | `pnpm start` | Preview the build at [127.0.0.1:3000](http://127.0.0.1:3000) |
 
@@ -85,6 +101,6 @@ The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. Git
 
 ## Project credits
 
-[**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s duet recorder, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
+[**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s duet recorder, QR invitations, guest sessions, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
 
 [Presentation guide](docs/innovart.md) · [Contributing](CONTRIBUTING.md) · [Original licence](LICENSE) · [Additions](LICENSE.sajal) · [Font and software notices](https://kalaverse-duets.vercel.app/credits.txt)

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join } from 'node:path';
 
 const types = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json',
-  '.mp3':'audio/mpeg','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff','.txt':'text/plain','.wasm':'application/wasm'};
+  '.mp3':'audio/mpeg','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff2':'font/woff2','.woff':'font/woff','.txt':'text/plain','.wasm':'application/wasm'};
 const port = Number(process.env.PORT || 3000);
 createServer(async (req,res) => {
   try {

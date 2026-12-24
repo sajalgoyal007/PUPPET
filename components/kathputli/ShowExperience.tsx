@@ -19,6 +19,7 @@ import { useHandTracking } from './useHandTracking';
 import { useLesson, type LessonMode } from './useLesson';
 
 import { useDuet } from './useDuet';
+import { InviteReceiver } from './ShareDuet';
 import { Artwork, Mixer } from './Studio';
 import { roles } from '@/lib/show/duet';
 
@@ -141,6 +142,7 @@ export function ShowExperience() {
         stopPerformance(); lesson.skip(); setStudio(v); setToast('');
       }}/>
     <div className="kp-scallop"/>
+    <InviteReceiver studio={duet} available={studio && !duet.busy}/>
     <main className="studio-grid">
       <section className="workbench" aria-label="Puppet stage">
         <div className="line-title"><h2>{studio ? 'Kathputli duet' : 'Story theatre'}</h2>

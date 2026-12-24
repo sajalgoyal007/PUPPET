@@ -268,3 +268,52 @@ body { font-family: var(--font-sans),system-ui,sans-serif; background:#240c20; }
   .listen-hi { padding: 5px 8px; font-size: 14px; gap: 4px; }
   .line-title { flex-wrap: wrap; font-size: 20px; }
 }
+
+/* Scan & Duet */
+.mixer .share-trigger { color: #88ecd4; border-color: #72ddc180; }
+.kv dialog.invitation {
+  width: min(94vw, 476px);
+  max-height: 94dvh;
+  padding: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: radial-gradient(ellipse at top, #6e2336, #310f24 52%);
+  border: 1px solid #deb372;
+  box-shadow: inset 0 0 0 5px #310f24, inset 0 0 0 6px #deb37252;
+}
+.invitation small { font: 600 10px/1.5 system-ui; color: var(--gold); letter-spacing: .19em; }
+.kv .invitation h2 { font-size: 30px; line-height: 1.25; margin: 4px auto 9px; }
+.kv .invitation p { margin: 10px 0; line-height: 1.35; color: var(--muted); }
+.kv .invitation b,.invitation strong { color: var(--gold); }
+.kv .invitation .close-invite { position: absolute; top: 15px; right: 15px; padding: 5px; min-height: 32px; }
+.invite-choices { display: flex; gap: 6px; }
+.kv .invite-choices button { flex: 1; padding: 6px 2px; font-size: 14px; }
+.kv .invite-choices button[aria-pressed=true] { color: #230c20; background: #7ce2c7; }
+.invitation canvas {
+  display: block;
+  width: min(100%, 43vh, 390px) !important;
+  height: auto !important;
+  margin: auto;
+  border-radius: 9px;
+}
+.invitation input { margin: 14px auto 10px; padding: 9px; width: 100%; background: #210b1b; border: 1px solid var(--edging); border-radius: 8px; font-size: 16px; }
+.kv .invitation p[role=status] { font-size: 14px; margin-bottom: 0; }
+.incoming svg[role=img] { width: min(200px, 28vh); margin: 8px auto 16px; }
+.guest-strip,.incoming button { display:flex; align-items:center; justify-content:center; gap: 10px; }
+.guest-strip { width: min(1190px,95%); margin: 12px auto 0; border-radius: 14px; padding: 8px 14px; color:#8ef2d9; font-size:15px; background:#144543; justify-content:space-between; }
+.guest-strip button { flex-shrink:0; text-decoration:underline; padding:5px; }
+.incoming button { width: 100%; min-height:42px; border-radius:12px; margin-top:7px; }
+@media(max-width:500px){
+  .kv dialog.invitation { padding: 19px 15px; }
+  .kv .invitation small { letter-spacing:.12em; font-size:9px; }
+  .kv .invite-choices button { font-size: 13px; }
+  .guest-strip { font-size: 14px; }
+}
+@media(max-width:360px){
+  .topbar {gap:7px}
+  .brand svg {width:28px}
+  .brand h1 {font-size:21px}
+  .brand span {font-size:7px;letter-spacing:.1em}
+  .utilities button {font-size:12px;gap:4px;padding:6px}
+  .utilities button:last-child {padding:6px}
+}

@@ -8,6 +8,7 @@ type Mode = 'idle' | 'record' | 'play';
 export function useDuet(bus: RefObject<ShowBus>) {
   const [piece, setPiece] = useState(starter);
   const [previous, setPrevious] = useState<Piece | null>(null);
+  const [draft, setDraft] = useState<{ piece: Piece; role: Role; previous: Piece | null } | null>(null);
   const [notice, setNotice] = useState('');
   const [mode, setMode] = useState<Mode>('idle');
   const [role, setRole] = useState<Role>(0);
@@ -26,10 +27,10 @@ export function useDuet(bus: RefObject<ShowBus>) {
     setReady(true);
   }, []);
   useEffect(() => {
-    if (!ready || volatile) return;
+    if (!ready || volatile || draft) return;
     try { localStorage.setItem(storageKey, serialize(piece)); }
     catch { setVolatile(true); }
-  }, [piece, ready, volatile]);
+  }, [piece, ready, volatile, draft]);
 
   const stop = useCallback(() => {
     bus.current.mix = undefined;
@@ -69,10 +70,27 @@ export function useDuet(bus: RefObject<ShowBus>) {
     bus.current.actions = bus.current.actions.filter(a => a.slot !== role);
     bus.current.actions.push({slot: role, kind, start: performance.now()});
   }
-  function start(record: boolean) {
+  function join(shared: Piece) {
+    if (!ready || mode !== 'idle') return;
+    const nextRole = shared.tracks[0] ? 1 : 0;
+    setDraft(draft ?? { piece, role, previous });
+    setPrevious(null);
+    setRole(nextRole);
+    setPiece(shared);
+    start(false, shared);
+  }
+  function leave() {
+    if (!draft || mode !== 'idle') return;
+    setPiece(draft.piece);
+    setRole(draft.role);
+    setPrevious(draft.previous);
+    setDraft(null);
+    setNotice('Back in your own studio.');
+  }
+  function start(record: boolean, playbackPiece = piece) {
     const b = bus.current;
     if (!ready || b.mix || b.performance) return;
-    const tracks: Tracks = [...piece.tracks];
+    const tracks: Tracks = [...playbackPiece.tracks];
     if (record) tracks[role] = null;
     setNotice('');
     const notes = phrase(tracks);
@@ -130,7 +148,7 @@ export function useDuet(bus: RefObject<ShowBus>) {
     };
   }
 
-  return { piece, role, setRole, start, stop, mode, time, sound, setSound, notice, setNotice,
+  return { guest: !!draft, join, leave, piece, role, setRole, start, stop, mode, time, sound, setSound, notice, setNotice,
     update, setPiece, previous, move, volatile, ready, busy: mode !== 'idle', hasTrack: piece.tracks.some(Boolean) };
 }
 export type Studio = ReturnType<typeof useDuet>;
