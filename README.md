@@ -131,4 +131,4 @@ The static Next.js app uses React, TypeScript, SVG, Web Audio and MediaPipe. Git
 
 [**Sajal Goyal**](https://github.com/sajalgoyal007) developed KalaVerse’s story editor, video export, original kite story, sky scenes, duet recorder, QR invitations, guest sessions, file exchange, *Echoes of the Thar*, gesture-driven music, motion prints, MIDI and SVG exports, and bilingual story guide. The stage, puppets, hand mapping, lesson detectors and three preset performances were adapted from [an existing MIT-licensed theatre](https://github.com/sajalgoyal007/PUPPET/tree/354939cc2181ee28bd86fe4176c8ddf6aebef440).
 
-[Presentation guide](docs/innovart.md) · [Contributing](CONTRIBUTING.md) · [Original licence](LICENSE) · [Additions](LICENSE.sajal) · [Font and software notices](https://kalaverse-duets.vercel.app/credits.txt)
+[Presentation guide](docs/innovart.md) · [Contributing](CONTRIBUTING.md) · [Additions](LICENSE.sajal) · [Font and software notices](https://kalaverse-duets.vercel.app/credits.txt)
